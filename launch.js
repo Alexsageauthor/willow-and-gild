@@ -1,4 +1,4 @@
-/* Approved launch order. Keep checkout links disabled in the review build. 
+/* Approved launch order. Enable only verified buyer downloads. 
    Release only after each associated delivery is tested and Kelly approves.
    Existing public product records are not modified by this configuration. */
 const WG_LAUNCH = Object.freeze({
@@ -6,9 +6,16 @@ const WG_LAUNCH = Object.freeze({
   // Set these independently only after their verified publisher/receipt tests.
   completeReady: false,
   chaptersReady: false,
-  premiumSignsReady: false,
+  premiumSignsReady: true,
   premiumSignsUrl: 'https://willowandgild.gumroad.com/l/tllttb',
-  premiumPrice: 29
+  premiumPrice: 29,
+  premiumVariants: Object.freeze({
+    EnglishRose:'jFBAkaH9NriUCPjN_kT_vg%3D%3D',
+    Kyoto:'KGruTt5EFYRaGQ2u0B81Xg%3D%3D',
+    MidCentury:'yHJtlpXyiUwDS1ONQYR6fQ%3D%3D',
+    OliveGold:'b5wATXQxS_Fq3f-Ud0qqEQ%3D%3D',
+    BlueWillow:'ECrnWzGJ4sbqoUbx9ijGZQ%3D%3D'
+  })
 });
 const isFounding = id => WG_LAUNCH.founding.includes(id);
 const foundingOrder = items => [...items].sort((a,b) => {

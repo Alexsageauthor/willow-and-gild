@@ -105,6 +105,7 @@
      collections that already live in them.</p>
 
   <p class="step">Choose one or two</p>
+  <label style="display:block;text-align:center;margin:8px 0 15px;color:var(--muted);font-size:13px"><input type="checkbox" id="allCollections"> Include all eighteen collection previews</label>
   <div class="tones" id="tones"></div>
   <div class="chosen" id="chosen"></div>
 
@@ -117,16 +118,15 @@
   <div class="cards" id="results"></div>
   <p class="note" id="note"></p>
 
-  <!-- HIDDEN UNTIL CONVERTKIT IS SET UP (post-launch, 2026-10-02): 
   <div class="cta">
-    <h2>A timeline for your day, free</h2>
-    <p>Set in the same hand as the collections. Yours to keep, whether you buy
-       anything or not.</p>
+    <h2>A personalised wedding timeline, free</h2>
+    <p>Choose your colours and create a timeline you can print or save. No email address needed.</p>
     <a href="free-timeline.html">Make your timeline</a>
-  </div> -->
+  </div>
 </div>
 
 <script src="collections.js"></script>
+<script src="launch.js"></script>
 <script>
 /* THE CURATED FIELD. Every tone is one a wedding could actually be — muted,
    low chroma, grouped by family. The visitor cannot produce something ugly. */
@@ -146,6 +146,7 @@ const TONES = [
 ];
 
 let picked = [];
+document.getElementById("allCollections").addEventListener("change",paint);
 
 const hexToRgb = h => [0,2,4].map(i => parseInt(h.replace('#','').substr(i,2),16));
 function rgbToLab(rgb){
@@ -160,10 +161,16 @@ const dE=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
 /* The BAND decides — it is what a bride means when she says "sage". Gold may
    match but at a discount, or a shared gold drags unlike collections together. */
 function score(c){
-  const band=rgbToLab(hexToRgb(c.band)), gold=rgbToLab(hexToRgb(c.gold||c.ink));
-  const d = picked.map(p=>{const l=rgbToLab(hexToRgb(p));
-    return Math.min(dE(l,band), dE(l,gold)*1.6);}).sort((a,b)=>a-b);
-  return d[0] + (d[1]!==undefined ? d[1]*0.35 : 0);
+  const tones=(c.swatch||[c.band,c.gold,c.ink]).map(h=>rgbToLab(hexToRgb(h)));
+  const colors=picked.map(p=>rgbToLab(hexToRgb(p)));
+  if(colors.length===1) return Math.min(...tones.map(t=>dE(colors[0],t)));
+  // match each chosen colour to a distinct curated swatch, not shared gold
+  let best=Infinity;
+  for(let i=0;i<tones.length;i++) for(let j=0;j<tones.length;j++) if(i!==j){
+    const a=dE(colors[0],tones[i]), b=dE(colors[1],tones[j]);
+    best=Math.min(best,(a+b)/2+Math.max(a,b)*.2);
+  }
+  return best;
 }
 
 const field=document.getElementById('tones');
@@ -196,14 +203,14 @@ function paint(){
 }
 
 function render(){
-  const all=(typeof COLLECTIONS!=='undefined'?COLLECTIONS:[]);
+  const all=foundingOrder(COLLECTIONS).filter(c=>document.getElementById('allCollections').checked||isFounding(c.id));
   const list = picked.length
     ? all.map(c=>({c,s:score(c)})).sort((a,b)=>a.s-b.s).slice(0,3)
     : all.slice(0,3).map(c=>({c,s:null}));
 
   document.getElementById('results').innerHTML = list.map(({c,s})=>{
-    const live=c.status==='live';
-    const href=live?'collection.html?c='+encodeURIComponent(c.id):'#';
+    const live=isFounding(c.id);
+    const href='collection.html?c='+encodeURIComponent(c.id);
     const word = s===null?'' : s<12?'a close match' : s<25?'a near neighbour':'a warmer cousin';
     return `<a class="card" href="${href}">
       <div class="thumb" style="background:${c.band}">
@@ -220,13 +227,13 @@ function render(){
       <div class="strip">${dotImg(c.swatch?c.swatch[0]:c.ink,26)}${dotImg(c.swatch?c.swatch[1]:c.gold,26)}${dotImg(c.swatch?c.swatch[2]:(c.band||c.gold),26)}</div>
       <div class="meta">
         ${word?'<span class="verdict">'+word+'</span>':''}
-        <h3>${c.name}${live?'':'<span class="soon">coming soon</span>'}</h3>
+        <h3>${c.name}${live?'':'<span class="soon">coming next</span>'}</h3>
         <p>${c.line||''}</p>
       </div></a>`;
   }).join('');
 
   document.getElementById('note').textContent = picked.length
-    ? 'Matched on colour alone — each collection has its own character too.' : '';
+    ? 'Matched to the curated collection colours. Explore the sample that feels most like you.' : '';
 }
 
 paint();

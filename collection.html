@@ -123,6 +123,7 @@ footer{border-top:1px solid var(--stone);padding:56px 0 40px;text-align:center;c
 
 <script src="site.js"></script>
 <script src="collections.js"></script>
+<script src="launch.js"></script>
 <script src="bundles.js"></script>
 <script>
 /* CACHE-BUST THE STABLE-NAMED VIEWS.
@@ -162,7 +163,7 @@ const id = new URLSearchParams(location.search).get('c') || 'Kyoto';
 const c  = COLLECTIONS.find(x => x.id === id) || COLLECTIONS[0];
 document.title = c.name + ' — Willow & Gild';
 
-const live = c.status === 'live';
+const live = isFounding(c.id);
 
 /* Every bundle is reachable from every collection page, carrying the
    collection through in the query string so the bundle shows in ITS colours. */
@@ -170,7 +171,7 @@ const bundleCards = (typeof BUNDLES === 'undefined' ? [] : BUNDLES).map(x => `
   <a class="bcard${x.hero ? ' hero' : ''}" href="bundle.html?b=${x.id}&c=${c.id}">
     <b>${x.name}</b>
     <span>${x.line}</span>
-    <i>NZ$${x.price}${x.pages ? ' &middot; ' + x.pages + ' pages' : ''}</i>
+    <i>NZ$${x.price}${x.pages && !x.hero ? ' &middot; ' + x.pages + ' pages' : ''}</i>
   </a>`).join('');
 
 /* FOUR VIEWS, AND ONLY THE ONES THAT EXIST.
@@ -213,8 +214,8 @@ const views = VIEWS.map(([suf, label]) => `
    should not have to leave to buy. A button is only drawn if its link is
    actually filled in: a dead buy button costs more trust than a missing one. */
 const buttons = [
-  c.gumroad ? `<a class="btn solid" href="${c.gumroad}" data-buy>Buy direct</a>` : '',
-  c.etsy    ? `<a class="btn" href="${c.etsy}" data-buy>Buy on Etsy</a>`        : '',
+  collectionBuyable(c.id) && c.gumroad ? `<a class="btn solid" href="${c.gumroad}" data-buy>Buy direct</a>` : '',
+  collectionBuyable(c.id) && c.etsy ? `<a class="btn" href="${c.etsy}" data-buy>Buy on Etsy</a>` : '',
 ].filter(Boolean).join('');
 
 const products = live ? `
@@ -234,14 +235,13 @@ const products = live ? `
       <p class="eyebrow">The Complete Collection</p>
       <h2 class="serif" style="margin:12px 0 6px">${c.name}</h2>
       <p style="color:var(--soft);max-width:46ch;margin:0 auto 8px">
-        Instant download. Edit in any free PDF reader — no software to buy,
-        no account to make.
+        Digital download. Personalise fillable PDFs in free desktop Adobe Acrobat Reader, then choose print or digital sharing as appropriate.
       </p>
       <p style="color:var(--soft);max-width:46ch;margin:0 auto 26px">
-        Also available as eight smaller bundles \u2014 if you only need part of it, or want to mix and match across collections.
+        Choose the complete collection or a smaller chapter as required. The separate premium A1 and A2 signage collection is also available to preview.
       </p>
       <div class="buyrow">${buttons}</div>
-      ${(!c.etsy && !c.gumroad) ? '<p style="color:var(--soft);font-size:.85rem;margin-top:18px">Listings going live shortly.</p>' : ''}
+      ${(!buttons) ? '<p style="color:var(--soft);font-size:.85rem;margin-top:18px">Listings going live shortly.</p>' : ''}
     </div>
   </section>` : `
   <section class="wrap">
@@ -286,14 +286,14 @@ document.getElementById('main').innerHTML = `
         &mdash; or want to mix and match across collections.
       </p>
     </div>
-    <div class="bundles">${bundleCards}</div>
+    <div class="bundles">${bundleCards}${isFounding(c.id) ? `<a class="bcard hero" href="large-format-signage.html?c=${c.id}"><b>The Large Format Signage Collection</b><span>Matching Welcome and Find Your Seat · 22 PDFs · exact A1 and A2 formats</span><i>NZ$29 · Explore</i></a>` : ''}</div>
   </section>
   ${products}
   <section class="wrap">
     <div class="head"><p class="eyebrow">Also in the house</p><div class="rule"></div></div>
     <div class="more">
       ${COLLECTIONS.filter(x => x.id !== c.id).slice(0, 4).map(x => `
-        <a class="mini ${x.status === 'live' ? 'live' : ''}" href="collection.html?c=${x.id}">
+        <a class="mini ${isFounding(x.id) ? 'live' : ''}" href="collection.html?c=${x.id}">
           <div class="art"><img src="assets/${x.id}.webp?v=${V}" alt="${x.name}" loading="lazy"></div>
           <h3 class="serif">${x.name}</h3>
           <span>${x.status === 'live' ? 'Available' : 'Coming soon'}</span>

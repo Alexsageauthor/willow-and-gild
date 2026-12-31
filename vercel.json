@@ -20,7 +20,7 @@
       ]
     },
     {
-      "source": "/(collections|contents|portraits|bundles|site)\\.js",
+      "source": "/(collections|contents|portraits|bundles|site|launch)\\.js",
       "headers": [
         {
           "key": "Cache-Control",

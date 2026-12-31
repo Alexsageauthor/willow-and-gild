@@ -188,6 +188,7 @@ footer{border-top:1px solid var(--stone);padding:52px 0 38px;text-align:center;c
 
 <script src="site.js"></script>
 <script src="collections.js"></script>
+<script src="launch.js"></script>
 <script src="bundles.js"></script>
 <script src="contents.js"></script>
 <!-- Bundle portraits, content-hashed. See the note above PORTRAIT below. -->
@@ -212,7 +213,7 @@ const q = new URLSearchParams(location.search);
 })();
 const b = BUNDLES.find(x => x.id === q.get('b')) || BUNDLES[0];
 const c = COLLECTIONS.find(x => x.id === q.get('c')) || COLLECTIONS[0];
-const buyDirect = (typeof GUMROAD_LINKS === 'object' && GUMROAD_LINKS[c.id] && GUMROAD_LINKS[c.id][b.id]) || b.gumroad;
+const buyDirect = bundleBuyable(c.id,b.id) ? ((typeof GUMROAD_LINKS === 'object' && GUMROAD_LINKS[c.id] && GUMROAD_LINKS[c.id][b.id]) || b.gumroad) : null;
 document.title = b.name.replace('&amp;','&') + ' — ' + c.name + ' — Willow & Gild';
 document.getElementById('back').href = 'collection.html?c=' + c.id;
 document.getElementById('back').textContent = '← ' + c.name;
@@ -229,7 +230,7 @@ const rows = (typeof CONTENTS_BY_COLLECTION !== 'undefined'
 
 const buttons = [
   buyDirect ? `<a class="btn solid" href="${buyDirect}" data-buy>Buy direct</a>` : '',
-  b.etsy    ? `<a class="btn" href="${b.etsy}" data-buy>Buy on Etsy</a>` : '',
+  bundleBuyable(c.id,b.id) && b.etsy ? `<a class="btn" href="${b.etsy}" data-buy>Buy on Etsy</a>` : '',
 ].filter(Boolean).join('');
 
 /* The gallery uses the collection's own three views plus the bundle shot, so a
@@ -290,8 +291,8 @@ document.getElementById('main').innerHTML = `
     <p class="lede sell">${b.sell || b.line}</p>
     <p class="who">${b.who}</p>
     <div class="facts">
-      <div class="fact"><b>${b.pages || '—'}</b><span>Pages</span></div>
-      <div class="fact"><b>${b.files}</b><span>Files</span></div>
+      <div class="fact"><b>${b.hero ? 'Complete' : (b.pages || '—')}</b><span>${b.hero ? 'Wedding suite' : 'Pages'}</span></div>
+      <div class="fact"><b>${b.hero ? 'Print + Digital' : b.files}</b><span>${b.hero ? 'Formats' : 'Files'}</span></div>
       <div class="fact"><b>A4 · US</b><span>Both sizes</span></div>
     </div>
   </div>
@@ -334,9 +335,9 @@ document.getElementById('main').innerHTML = `
     <div class="head"><p class="eyebrow">How It Works</p><h2 class="serif">Three steps, no software to buy</h2><div class="rule"></div></div>
     <div class="steps">
       <div class="step"><span class="n">ONE</span><b>Download</b>
-        <p>Your files arrive the moment you pay. Nothing is posted and nothing expires.</p></div>
+        <p>After purchase, follow your receipt's download instructions. Unzip files on a computer; nothing physical is shipped.</p></div>
       <div class="step"><span class="n">TWO</span><b>Type your details</b>
-        <p>Open in any free PDF reader — Acrobat Reader, Preview, your phone. On the synced documents you type your names once and every page fills.</p></div>
+        <p>Use free desktop Adobe Acrobat Reader for fillable PDFs. The Wedding Details Studio in the refreshed complete collection can personalise supported shared fields; other details remain editable.</p></div>
       <div class="step"><span class="n">THREE</span><b>Print</b>
         <p>At home, at a copy shop, or send the file to a printer. A4 and US Letter are both included, with a print guide that tells them exactly what they need.</p></div>
     </div>
@@ -348,7 +349,7 @@ document.getElementById('main').innerHTML = `
       <p class="chapter">${b.chapter && b.chapter !== "\u2014" ? `Chapter ${b.chapter} · ${b.when}` : b.when}</p>
       <p class="price">NZ$${b.price}${b.wasPrice ? ` <s class="was">NZ$${b.wasPrice}</s>` : ''}<small>${b.wasPrice ? `every chapter, for less than half of buying them separately · ` : ''}one payment · yours to keep · print as many as you need</small></p>
       <div class="buyrow">${buttons}</div>
-      ${(!b.etsy && !buyDirect) ? '<p class="note">Listings going live shortly.</p>' : ''}
+      ${(!buttons) ? '<p class="note">Listings going live shortly.</p>' : ''}
       <p class="note">Bundles work across collections &mdash; take the invitations from
         one and the reception from another if you would rather mix.</p>
       <p class="fine">Personal use for your own wedding. Not for resale or redistribution.</p>

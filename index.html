@@ -182,6 +182,25 @@ footer .brand img{height:26px}
 .mixnote h3{margin:10px 0 14px}
 .mixnote p{color:var(--soft)}
 .mixnote em{font-style:italic;color:var(--ink)}
+
+/* Launch editorial: actual collection artwork, clear hierarchy, two main choices. */
+.hero{padding:clamp(38px,5vw,78px) 32px clamp(36px,4vw,62px);display:grid;grid-template-columns: .95fr 1.05fr;gap:clamp(30px,5vw,72px);align-items:center;text-align:left}
+.hero h1{font-size:clamp(3.1rem,5.5vw,5.2rem);line-height:.98;max-width:none;margin:15px 0 0;letter-spacing:-.025em}
+.hero .hero-value{margin:20px 0 0;font-size:clamp(1.45rem,2.5vw,2.05rem);font-style:italic;line-height:1.15}
+.hero .lede{margin:18px 0 0;text-align:left;max-width:43ch;font-size:.99rem;line-height:1.7}
+.hero .cta-row{justify-content:flex-start;margin-top:26px;gap:10px}.hero .btn{padding:13px 20px;letter-spacing:.15em;font-size:.65rem}
+.hero-links{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px;font-size:.8rem;color:var(--soft)}.hero-links a{border-bottom:1px solid var(--stone)}
+.editorial-plate{margin:0;background:#eee8df;border:1px solid #e6ded0;padding:clamp(14px,2vw,23px);align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.editorial-paper{position:relative;aspect-ratio:1.18;background:radial-gradient(ellipse at top left,#f9f6ef,#e8ded1);isolation:isolate;overflow:hidden}
+.hero .editorial-paper img{position:absolute;margin:0;height:auto;max-width:unset;box-shadow:0 12px 28px #493e3029;object-fit:contain}
+.hero .plate-invitation{width:45%;top:8%;left:10%;transform:rotate(-5deg);z-index:2}
+.hero .plate-menu{width:35%;top:8%;right:9%;transform:rotate(6deg);z-index:1}
+.hero .plate-rsvp{width:28%;bottom:8%;right:16%;transform:rotate(-4deg);z-index:3}
+.editorial-plate figcaption{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding:13px 3px 0;color:var(--soft);font-size:.63rem;letter-spacing:.14em}
+.editorial-plate figcaption a{font-family:'Cormorant Garamond',Georgia,serif;letter-spacing:0;font-size:1.15rem;color:var(--ink)}
+#collections{padding-top:clamp(30px,4vw,56px)}#collections .head{margin-bottom:28px}#collections .mixnote{margin-bottom:30px;padding:20px 28px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:26px;padding:34px 22px}.hero h1{font-size:clamp(2.9rem,11vw,4rem)}.hero-copy{text-align:center}.hero .lede,.hero .hero-value{margin-left:auto;margin-right:auto;text-align:center}.hero .cta-row,.hero-links{justify-content:center}.hero .btn{padding:12px 14px}.editorial-plate{padding:13px}}
+
 </style>
 </head>
 <body>
@@ -194,7 +213,7 @@ footer .brand img{height:26px}
     <nav>
       <ul>
         <li><a href="#collections">Collections</a></li>
-        <li><a href="collection.html?c=Kyoto">Shop</a></li>
+        <li><a href="large-format-signage.html">Shop signs</a></li>
         <li><a href="#included">What's Included</a></li>
         <li><a href="#about">About</a></li>
       </ul>
@@ -203,34 +222,31 @@ footer .brand img{height:26px}
 </header>
 
 <div class="hero wrap">
-  <img src="assets/hero.png" alt="Willow &amp; Gild">
-  <div class="rule"></div>
-  <h1>Beautiful paper begins long before it is printed.</h1>
-  <p class="hero-value">One design language. Your entire wedding — from the
-     announcement to the thank-you card.</p>
-  <p class="lede">Eighteen complete collections. Take a whole collection or
-     just the chapter you need — and mix across collections too. Every piece
-     uses the same fillable fields, so your details go in the same way on
-     every card.</p>
-  <div class="cta-row">
-    <a class="btn solid" href="#collections">Explore Collections</a>
-    <!-- FIFTEEN IS A CHOICE PROBLEM. A visitor who cannot tell Nordic from
-         Minimal on a phone leaves to think about it. Most couples settle on a
-         colour long before anything else, so let the colour do the narrowing:
-         this is a shortcut to three collections instead of a scroll past
-         fifteen. It sits second, ahead of the single-collection link, because
-         it answers a question the grid cannot. -->
-    <!-- HIDDEN UNTIL CONVERTKIT IS SET UP (post-launch, 2026-10-02): <a class="btn" href="free-timeline.html">Free 12-Month Timeline</a> -->
-    <a class="btn" href="find-your-palette.html">Start With Your Colours</a>
-    <a class="btn" href="collection.html?c=Kyoto">See a Collection in Full</a>
-    <a class="btn" href="the-house.html">See Every Collection Side by Side</a>
+  <div class="hero-copy">
+    <p class="eyebrow">THE WILLOW &amp; GILD WEDDING HOUSE</p>
+    <h1>One collection.<br>One love story.</h1>
+    <p class="hero-value">Every detail, beautifully connected.</p>
+    <p class="lede">Discover a wedding aesthetic that feels like you. From the first invitation to the last thank-you, personalise a coordinated suite and choose print, digital, or both.</p>
+    <div class="cta-row">
+      <a class="btn solid" href="find-your-palette.html">Find your palette</a>
+      <a class="btn" href="#collections">Explore collections</a>
+    </div>
+    <div class="hero-links"><a href="free-timeline.html">Free wedding timeline</a><span aria-hidden="true">·</span><a href="the-house.html">Compare all 18 collections</a></div>
   </div>
+  <figure class="editorial-plate">
+    <div class="editorial-paper">
+      <img class="plate-invitation" src="assets/englishrose/invite_invitation-827d3139cc.webp" alt="English Rose wedding invitation with illustrated doves and roses">
+      <img class="plate-menu" src="assets/englishrose/menu-b673e23113.webp" alt="Matching illustrated English Rose wedding menu">
+      <img class="plate-rsvp" src="assets/englishrose/invite_rsvp-1f108dad07.webp" alt="English Rose matching RSVP card">
+    </div>
+    <figcaption><span>01 / THE FOUNDING COLLECTIONS</span><a href="collection.html?c=EnglishRose">English Rose &nbsp;↗</a></figcaption>
+  </figure>
 </div>
 
 <section id="collections" class="wrap">
   <div class="head rv">
     <p class="eyebrow">The Collections</p>
-    <h2><span data-collection-count="cap">Eighteen</span> worlds, each complete</h2>
+    <h2><span data-collection-count="cap">Eighteen</span> worlds, five founding collections</h2>
     <div class="rule"></div>
     <div class="journey-strip">
       <span>Get engaged</span><span class="arr">→</span>
@@ -241,8 +257,7 @@ footer .brand img{height:26px}
       <span>Reception</span><span class="arr">→</span>
       <span>Thank everyone</span>
     </div>
-    <p>We've already made everything you'll need at each stage —
-       and every piece of paper is finished before it goes on sale.</p>
+    <p>Choose your wedding aesthetic first. Explore our five founding collections, with the rest of the house following after final checks. Our five large-format signage sets are available now; complete stationery suites are coming soon.</p>
   </div>
 
   <!-- PICK AND MIX, SAID PLAINLY AND EARLY.
@@ -254,7 +269,7 @@ footer .brand img{height:26px}
   <div class="mixnote rv">
     <p class="eyebrow">Pick &amp; mix</p>
     <h3 class="serif">Nothing here is all or nothing</h3>
-    <p>Buy a whole collection or just the chapter you need. Every chapter
+    <p>When the complete suites launch, choose a whole collection or just the chapter you need. Every chapter
        includes all of its designs, so you print only the pieces you want — six
        table numbers, five place cards, three menus. And mix <em>across</em> collections too: Kyoto
        invitations with Olive&nbsp;&amp;&nbsp;Gold signage is a decision, not a
@@ -263,6 +278,13 @@ footer .brand img{height:26px}
        combine them.</p>
   </div>
   <div class="grid" id="grid"></div>
+</section>
+
+<section class="wrap" id="premium-signage">
+  <div class="head"><p class="eyebrow">The Large Format Signage Collection</p><h2 class="serif">A beautiful welcome. A place for everyone.</h2><div class="rule"></div>
+  <p>Matching Welcome and Find Your Seat signage, with genuine A1 and A2 artwork, editable PDFs and completed seating examples.</p></div>
+  <a href="large-format-signage.html" style="display:block;max-width:1000px;margin:0 auto"><img src="assets/premium-signage/founding-five-cover.jpg" alt="Five coordinated Willow &amp; Gild welcome signs and seating plans" style="width:100%;height:auto;border:1px solid var(--stone)" loading="lazy"></a>
+  <div class="buyrow" style="text-align:center;margin-top:24px"><a class="btn" href="large-format-signage.html">Shop large-format signs · NZ$29</a></div>
 </section>
 
 <section class="promise">
@@ -352,6 +374,7 @@ footer .brand img{height:26px}
 
 <script src="site.js"></script>
 <script src="collections.js"></script>
+<script src="launch.js"></script>
 <script>
 /* THE HOUSE CARD. index is the one page whose title is already right, so this
    only adds the canonical and the social card. */
@@ -360,8 +383,8 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 
 /* ---- collections grid, built from the one data file ---- */
 const grid = document.getElementById('grid');
-grid.innerHTML = COLLECTIONS.map(c => {
-  const live = c.status === 'live';
+grid.innerHTML = foundingOrder(COLLECTIONS).map(c => {
+  const live = isFounding(c.id);
   const inner = `
     <div class="art"><img src="assets/${c.id}.webp?v=${ASSET_V}" alt="${c.name} collection" loading="lazy"></div>
     <div class="body">
@@ -401,7 +424,7 @@ grid.innerHTML = COLLECTIONS.map(c => {
            swatch the algorithm will not touch. The ring is drawn with box-shadow for
            the same reason — a border colour is rewritten, an inset shadow is not. -->
       <div class="swatch">${dotImg(c.swatch?c.swatch[0]:c.ink,30)}${dotImg(c.swatch?c.swatch[1]:c.gold,30)}${dotImg(c.swatch?c.swatch[2]:(c.band||c.gold),30)}</div>
-      <span class="tag">${live ? 'Shop the collection' : 'Coming soon'}</span>
+      <span class="tag">${live ? (collectionBuyable(c.id) ? 'Shop the collection' : 'Founding collection · Preview') : 'Coming next'}</span>
     </div>`;
   return `<a class="card ${live ? 'live' : 'soon'} rv" href="collection.html?c=${c.id}">${inner}</a>`;
 }).join('');

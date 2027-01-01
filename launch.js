@@ -6,7 +6,14 @@ const WG_LAUNCH = Object.freeze({
   // Set these independently only after their verified publisher/receipt tests.
   completeReady: true,
   chaptersReady: false,
-  etsyReady: false,
+  etsyReady: true,
+  etsyListings: Object.freeze({
+    EnglishRose: "https://www.etsy.com/nz/listing/4652482110/english-rose-complete-wedding-stationery",
+    Kyoto: "https://www.etsy.com/nz/listing/4652922823/kyoto-complete-wedding-stationery-bundle",
+    MidCentury: "https://www.etsy.com/nz/listing/4652917258/mid-century-complete-wedding-stationery",
+    OliveGold: "https://www.etsy.com/nz/listing/4652917538/olive-gold-complete-wedding-stationery",
+    BlueWillow: "https://www.etsy.com/nz/listing/4652923675/blue-willow-complete-wedding-stationery"
+  }),
   premiumSignsReady: true,
   premiumSignsUrl: 'https://willowandgild.gumroad.com/l/tllttb',
   premiumPrice: 29,
@@ -26,4 +33,8 @@ const foundingOrder = items => [...items].sort((a,b) => {
 function collectionBuyable(id){return isFounding(id) && WG_LAUNCH.completeReady;}
 function bundleBuyable(id,bundleId){
   return isFounding(id) && (bundleId==='VI_The_Complete_Collection'?WG_LAUNCH.completeReady:WG_LAUNCH.chaptersReady);
+}
+
+function etsyCollectionUrl(id) {
+  return WG_LAUNCH.etsyReady && collectionBuyable(id) ? (WG_LAUNCH.etsyListings[id] || null) : null;
 }

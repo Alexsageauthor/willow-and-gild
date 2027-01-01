@@ -3,7 +3,7 @@
  * Separate chapter entitlement not yet verified: no chapter purchase links. */
 const WG_LAUNCH = Object.freeze({
   launchOrder: Object.freeze(['EnglishRose','Kyoto','MidCentury','OliveGold','BlueWillow','Conservatory','ArtDeco','Winter','Woodlands']),
-  completeReadyIds: Object.freeze(['EnglishRose','Kyoto','MidCentury','OliveGold','BlueWillow']),
+  completeReadyIds: Object.freeze(['EnglishRose','Kyoto','MidCentury','OliveGold','BlueWillow','Conservatory','ArtDeco','Winter','Woodlands']),
   completeUrl: 'https://willowandgild.gumroad.com/l/cumsgm',
   completeVariants: Object.freeze({
     EnglishRose:'-YcL0_iUBeulqpzSQM5ZxA%3D%3D',
@@ -11,7 +11,7 @@ const WG_LAUNCH = Object.freeze({
     MidCentury:'0QuJ_2YVN3QGIS7h2F2IIg%3D%3D',
     OliveGold:'64gCP-CPXfe-3JH3MVV-rg%3D%3D',
     BlueWillow:'lUR38n7Ervaay3009vs4xw%3D%3D',
-    // Existing option IDs from collections.js; readiness remains false until verified.
+    // Receipt-only delivery and option IDs verified for these four additional collections.
     Conservatory:'DxPbXLPALnZdfi08xPWGWQ%3D%3D',
     ArtDeco:'9YUHw6zbPkgi26gddQUa9w%3D%3D',
     Winter:'NA4fs_LJ6l6XmtoKCiLpzw%3D%3D',

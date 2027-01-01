@@ -194,3 +194,6 @@ const WG_EDITORIAL_VERIFIED = Object.freeze({"ArtDeco":{"V_The_Reception":{"src"
 
 // The former Winter invitation lifestyle scene is withheld pending actual-size QA; native product previews remain available.
 delete WG_EDITORIAL.Winter.III_The_Invitation;
+
+// Hold earlier styled scenes where the product / prop scale is not reliable. Keep native previews and verified exact-artwork photos.
+for (const [theme, chapter] of [["Kyoto","III_The_Invitation"],["MidCentury","VI_With_Thanks"],["MidCentury","II_The_Planning"],["MidCentury","III_The_Invitation"],["BlueWillow","VI_With_Thanks"],["BlueWillow","III_The_Invitation"],["Conservatory","I_The_Announcement"]]) { delete WG_EDITORIAL[theme][chapter]; }

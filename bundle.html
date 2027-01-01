@@ -282,8 +282,8 @@ function nextPortrait(img) {
 }
 
 const STORY_SHOTS = {"I_The_Announcement": {"src": "WG_EnglishRose_05-engagement_5dffa5404b.webp", "label": "The Announcement", "copy": "The moment you say yes.", "alt": "Fictional engaged couple sitting together in a sunlit garden"}, "III_The_Invitation": {"src": "WG_EnglishRose_01-invitations_c96a80f081.webp", "label": "The Invitation", "copy": "Print your matching cards and make them yours.", "alt": "Hand assembling an English Rose invitation in a matching envelope"}, "V_The_Reception": {"src": "WG_EnglishRose_02-seating-planning_36ccb1a431.webp", "label": "The Reception", "copy": "Move the guest chips around the tables, until the room feels right.", "alt": "Two people arranging cut-out tables and guest name chips on a wedding floor plan"}, "VI_The_Complete_Collection": {"src": "WG_EnglishRose_00-couple_8f3502c3bc.webp", "label": "The Complete Collection", "copy": "A whole wedding, designed together.", "alt": "Fictional bride and groom together in a warm sunlit garden"}};
-const pick = c.id === "EnglishRose" ? STORY_SHOTS[b.id] : WG_EDITORIAL[c.id]?.[b.id];
-const chapterStory = pick ? `<section class="chapter-story"><img src="${pick.src.startsWith('assets/') ? pick.src : 'assets/'+pick.src}" width="${pick.w||1122}" height="${pick.h||1402}" alt="${pick.alt}" loading="lazy"><div><p class="eyebrow">A moment in the story</p><h2 class="serif">${pick.label}</h2><p>${pick.copy}</p><small>AI-assisted styled inspiration; fictional couple. Digital templates only; props and decor not included.</small></div></section>` : "";
+const picks = c.id === "EnglishRose" ? [STORY_SHOTS[b.id]].filter(Boolean) : editorialMoments(c.id,b.id);
+const chapterStory = picks.map(pick=>`<section class="chapter-story"><img src="${pick.src.startsWith('assets/') ? pick.src : 'assets/'+pick.src}" width="${pick.w||1122}" height="${pick.h||1402}" alt="${pick.alt}" loading="lazy"><div><p class="eyebrow">A moment in the story</p><h2 class="serif">${pick.label}</h2><p>${pick.copy}</p><small>AI-assisted styled inspiration based on our stationery; people are fictional where shown. Digital templates only; props and decor not included. See the actual product previews for artwork and sizes.</small></div></section>`).join('');
 document.getElementById('main').innerHTML = `
   <figure class="portrait">
     <img src="${PORTRAIT[0]}" alt="${b.name} — what is inside" loading="eager"
@@ -303,7 +303,7 @@ document.getElementById('main').innerHTML = `
     </div>
   </div>
 
-  ${chapterStory}
+  ${c.id === "EnglishRose" ? chapterStory : ""}
 
   <!-- THE SHOTS RAIL IS GONE. It was a horizontally scrolling strip of the
        same square product photos the portrait and the icon grid now cover
@@ -338,6 +338,8 @@ document.getElementById('main').innerHTML = `
       </figure>`).join('')}</div>`
       : `<div class="list">${b.includes.map(i => `<div class="row">${i}</div>`).join('')}</div>`}
   </section>
+
+  ${c.id === "EnglishRose" ? "" : chapterStory}
 
   <section class="wrap">
     <div class="head"><p class="eyebrow">How It Works</p><h2 class="serif">Three steps, no software to buy</h2><div class="rule"></div></div>

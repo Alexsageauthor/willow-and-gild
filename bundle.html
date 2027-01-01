@@ -230,7 +230,7 @@ const rows = (typeof CONTENTS_BY_COLLECTION !== 'undefined'
 
 const buttons = [
   buyDirect ? `<a class="btn solid" href="${buyDirect}" data-buy>Buy direct</a>` : '',
-  bundleBuyable(c.id,b.id) && b.etsy ? `<a class="btn" href="${b.etsy}" data-buy>Buy on Etsy</a>` : '',
+  WG_LAUNCH.etsyReady && bundleBuyable(c.id,b.id) && b.etsy ? `<a class="btn" href="${b.etsy}" data-buy>Buy on Etsy</a>` : '',
 ].filter(Boolean).join('');
 
 /* The gallery uses the collection's own three views plus the bundle shot, so a

@@ -191,6 +191,7 @@ footer{border-top:1px solid var(--stone);padding:52px 0 38px;text-align:center;c
 <script src="site.js"></script>
 <script src="collections.js"></script>
 <script src="launch.js"></script>
+<script src="editorial.js"></script>
 <script src="bundles.js"></script>
 <script src="contents.js"></script>
 <!-- Bundle portraits, content-hashed. See the note above PORTRAIT below. -->
@@ -215,7 +216,7 @@ const q = new URLSearchParams(location.search);
 })();
 const b = BUNDLES.find(x => x.id === q.get('b')) || BUNDLES[0];
 const c = COLLECTIONS.find(x => x.id === q.get('c')) || COLLECTIONS[0];
-const buyDirect = bundleBuyable(c.id,b.id) ? ((typeof GUMROAD_LINKS === 'object' && GUMROAD_LINKS[c.id] && GUMROAD_LINKS[c.id][b.id]) || b.gumroad) : null;
+const buyDirect = bundleBuyable(c.id,b.id) ? completeCollectionUrl(c.id) : null;
 document.title = b.name.replace('&amp;','&') + ' — ' + c.name + ' — Willow & Gild';
 document.getElementById('back').href = 'collection.html?c=' + c.id;
 document.getElementById('back').textContent = '← ' + c.name;
@@ -232,7 +233,7 @@ const rows = (typeof CONTENTS_BY_COLLECTION !== 'undefined'
 
 const buttons = [
   buyDirect ? `<a class="btn solid" href="${buyDirect}" data-buy>Buy direct</a>` : '',
-  b.id === "VI_The_Complete_Collection" && etsyCollectionUrl(c.id) ? `<a class="btn" href="${etsyCollectionUrl(c.id)}" data-buy>Buy on Etsy</a>` : '',
+  b.id === "VI_The_Complete_Collection" && etsyCollectionUrl(c.id) ? `<a class="btn${completeCollectionUrl(c.id) ? '' : ' solid'}" href="${etsyCollectionUrl(c.id)}" data-buy>Buy on Etsy</a>` : '',
 ].filter(Boolean).join('');
 
 /* The gallery uses the collection's own three views plus the bundle shot, so a
@@ -281,8 +282,8 @@ function nextPortrait(img) {
 }
 
 const STORY_SHOTS = {"I_The_Announcement": {"src": "WG_EnglishRose_05-engagement_5dffa5404b.webp", "label": "The Announcement", "copy": "The moment you say yes.", "alt": "Fictional engaged couple sitting together in a sunlit garden"}, "III_The_Invitation": {"src": "WG_EnglishRose_01-invitations_c96a80f081.webp", "label": "The Invitation", "copy": "Print your matching cards and make them yours.", "alt": "Hand assembling an English Rose invitation in a matching envelope"}, "V_The_Reception": {"src": "WG_EnglishRose_02-seating-planning_36ccb1a431.webp", "label": "The Reception", "copy": "Move the guest chips around the tables, until the room feels right.", "alt": "Two people arranging cut-out tables and guest name chips on a wedding floor plan"}, "VI_The_Complete_Collection": {"src": "WG_EnglishRose_00-couple_8f3502c3bc.webp", "label": "The Complete Collection", "copy": "A whole wedding, designed together.", "alt": "Fictional bride and groom together in a warm sunlit garden"}};
-const pick = c.id === "EnglishRose" ? STORY_SHOTS[b.id] : null;
-const chapterStory = pick ? `<section class="chapter-story"><img src="assets/${pick.src}" width="1122" height="1402" alt="${pick.alt}" loading="lazy"><div><p class="eyebrow">A moment in the story</p><h2 class="serif">${pick.label}</h2><p>${pick.copy}</p><small>AI-assisted styled inspiration; fictional couple. Digital templates only; props and decor not included.</small></div></section>` : "";
+const pick = c.id === "EnglishRose" ? STORY_SHOTS[b.id] : WG_EDITORIAL[c.id]?.[b.id];
+const chapterStory = pick ? `<section class="chapter-story"><img src="${pick.src.startsWith('assets/') ? pick.src : 'assets/'+pick.src}" width="${pick.w||1122}" height="${pick.h||1402}" alt="${pick.alt}" loading="lazy"><div><p class="eyebrow">A moment in the story</p><h2 class="serif">${pick.label}</h2><p>${pick.copy}</p><small>AI-assisted styled inspiration; fictional couple. Digital templates only; props and decor not included.</small></div></section>` : "";
 document.getElementById('main').innerHTML = `
   <figure class="portrait">
     <img src="${PORTRAIT[0]}" alt="${b.name} — what is inside" loading="eager"
@@ -315,7 +316,7 @@ document.getElementById('main').innerHTML = `
     <div class="head"><p class="eyebrow">What's Included</p>
       <h2 class="serif">Every piece, shown</h2><div class="rule"></div>
       <p style="color:var(--soft);max-width:52ch;margin:12px auto 0">
-        ${rows.length} products in this chapter. Every one is pictured as it prints.</p></div>
+        ${rows.length} products in this chapter. See product sample views and the designs available in the collection.</p></div>
     ${rows.length ? `<div class="grid">${rows.map(r => `${r.section ? `
       <p class="phase">${r.section}</p>` : ''}
       <figure class="item${r.all ? ' many' : ''}"${r.all ? ` data-all="${r.all.join(',')}" data-name="${r.name}" data-note="${r.note || ''}" tabindex="0" role="button" aria-label="${r.name}, ${r.pages || r.all.length} pages — open"` : ''}>
@@ -342,7 +343,7 @@ document.getElementById('main').innerHTML = `
     <div class="head"><p class="eyebrow">How It Works</p><h2 class="serif">Three steps, no software to buy</h2><div class="rule"></div></div>
     <div class="steps">
       <div class="step"><span class="n">ONE</span><b>Download</b>
-        <p>After purchase, follow your receipt's download instructions. Unzip files on a computer; nothing physical is shipped.</p></div>
+        <p>After purchase, follow your receipt or order instructions to access your private buyer downloads. Unzip files on a computer; nothing physical is shipped.</p></div>
       <div class="step"><span class="n">TWO</span><b>Type your details</b>
         <p>Use free desktop Adobe Acrobat Reader for fillable PDFs. The Wedding Details Studio in the refreshed complete collection can personalise supported shared fields; other details remain editable.</p></div>
       <div class="step"><span class="n">THREE</span><b>Print</b>
@@ -352,13 +353,12 @@ document.getElementById('main').innerHTML = `
 
   <section class="wrap">
     <div class="buy">
-      <p class="eyebrow">Instant Download</p>
+      <p class="eyebrow">${buttons ? "Instant Download" : "Product preview"}</p>
       <p class="chapter">${b.chapter && b.chapter !== "\u2014" ? `Chapter ${b.chapter} · ${b.when}` : b.when}</p>
-      <p class="price">NZ$${b.price}${b.wasPrice ? ` <s class="was">NZ$${b.wasPrice}</s>` : ''}<small>${b.wasPrice ? `every chapter, for less than half of buying them separately · ` : ''}one payment · yours to keep · print as many as you need</small></p>
+      <p class="price">NZ$${b.price}<small>${buttons ? 'one payment · yours to keep · print as many as you need' : 'Indicative price · not available to purchase yet'}</small></p>
       <div class="buyrow">${buttons}</div>
-      ${(!buttons) ? '<p class="note">Listings going live shortly.</p>' : ''}
-      <p class="note">Bundles work across collections &mdash; take the invitations from
-        one and the reception from another if you would rather mix.</p>
+      ${(!buttons) ? '<p class="note">Preview only. This product will be offered after delivery verification.</p>' : ''}
+      <p class="note">The Complete Collection includes standard signage. Matching premium A1/A2 signage is sold separately. Chapter purchases will follow after their own delivery checks.</p>
       <p class="fine">Personal use for your own wedding. Not for resale or redistribution.</p>
     </div>
   </section>

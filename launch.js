@@ -1,40 +1,63 @@
-/* Approved launch order. Enable only verified buyer downloads. 
-   Release only after each associated delivery is tested and Kelly approves.
-   Existing public product records are not modified by this configuration. */
+/* Independent commercial release gates, theme by theme. Preserve existing live five.
+ * Enable new themes only after exact variant receipt and private buyer delivery verification.
+ * Separate chapter entitlement not yet verified: no chapter purchase links. */
 const WG_LAUNCH = Object.freeze({
-  founding: ['EnglishRose','Kyoto','MidCentury','OliveGold','BlueWillow'],
-  // Set these independently only after their verified publisher/receipt tests.
-  completeReady: true,
-  chaptersReady: false,
-  etsyReady: true,
+  launchOrder: Object.freeze(['EnglishRose','Kyoto','MidCentury','OliveGold','BlueWillow','Conservatory','ArtDeco','Winter','Woodlands']),
+  completeReadyIds: Object.freeze(['EnglishRose','Kyoto','MidCentury','OliveGold','BlueWillow']),
+  completeUrl: 'https://willowandgild.gumroad.com/l/cumsgm',
+  completeVariants: Object.freeze({
+    EnglishRose:'-YcL0_iUBeulqpzSQM5ZxA%3D%3D',
+    Kyoto:'Kj_msLmv7I6kk7k0WeSP9Q%3D%3D',
+    MidCentury:'0QuJ_2YVN3QGIS7h2F2IIg%3D%3D',
+    OliveGold:'64gCP-CPXfe-3JH3MVV-rg%3D%3D',
+    BlueWillow:'lUR38n7Ervaay3009vs4xw%3D%3D',
+    // Existing option IDs from collections.js; readiness remains false until verified.
+    Conservatory:'DxPbXLPALnZdfi08xPWGWQ%3D%3D',
+    ArtDeco:'9YUHw6zbPkgi26gddQUa9w%3D%3D',
+    Winter:'NA4fs_LJ6l6XmtoKCiLpzw%3D%3D',
+    Woodlands:'dTh_yoKxdTgoVLGHAR2ROg%3D%3D'
+  }),
   etsyListings: Object.freeze({
     EnglishRose: "https://www.etsy.com/nz/listing/4652482110/english-rose-complete-wedding-stationery",
     Kyoto: "https://www.etsy.com/nz/listing/4652922823/kyoto-complete-wedding-stationery-bundle",
     MidCentury: "https://www.etsy.com/nz/listing/4652917258/mid-century-complete-wedding-stationery",
     OliveGold: "https://www.etsy.com/nz/listing/4652917538/olive-gold-complete-wedding-stationery",
-    BlueWillow: "https://www.etsy.com/nz/listing/4652923675/blue-willow-complete-wedding-stationery"
+    BlueWillow: "https://www.etsy.com/nz/listing/4652923675/blue-willow-complete-wedding-stationery",
+    Conservatory: "https://www.etsy.com/nz/listing/4653047043/conservatory-complete-wedding-stationery",
+    ArtDeco: "https://www.etsy.com/nz/listing/4653041620/art-deco-complete-wedding-stationery",
+    Winter: "https://www.etsy.com/nz/listing/4653048803/winter-complete-wedding-stationery",
+    Woodlands: "https://www.etsy.com/nz/listing/4653043060/woodlands-complete-wedding-stationery"
   }),
-  premiumSignsReady: true,
+  premiumReadyIds: Object.freeze(["EnglishRose","Kyoto","MidCentury","OliveGold","BlueWillow","Conservatory","ArtDeco","Winter","Woodlands"]),
   premiumSignsUrl: 'https://willowandgild.gumroad.com/l/tllttb',
   premiumPrice: 29,
   premiumVariants: Object.freeze({
-    EnglishRose:'jFBAkaH9NriUCPjN_kT_vg%3D%3D',
-    Kyoto:'KGruTt5EFYRaGQ2u0B81Xg%3D%3D',
-    MidCentury:'yHJtlpXyiUwDS1ONQYR6fQ%3D%3D',
-    OliveGold:'b5wATXQxS_Fq3f-Ud0qqEQ%3D%3D',
-    BlueWillow:'ECrnWzGJ4sbqoUbx9ijGZQ%3D%3D'
+    EnglishRose: "jFBAkaH9NriUCPjN_kT_vg%3D%3D",
+    Kyoto: "KGruTt5EFYRaGQ2u0B81Xg%3D%3D",
+    MidCentury: "yHJtlpXyiUwDS1ONQYR6fQ%3D%3D",
+    OliveGold: "b5wATXQxS_Fq3f-Ud0qqEQ%3D%3D",
+    BlueWillow: "ECrnWzGJ4sbqoUbx9ijGZQ%3D%3D",
+    Conservatory: "IdjDD5Cnb6tptgzlBgKhhA%3D%3D",
+    ArtDeco: "64VI-hIX3_0IGyjbAp7QAA%3D%3D",
+    Winter: "8HOWQJy1UoC2PsIzudXPtA%3D%3D",
+    Woodlands: "mr8Jz_p92hBzD8oxQG3n_Q%3D%3D"
   })
 });
-const isFounding = id => WG_LAUNCH.founding.includes(id);
+const isLaunchCollection = id => WG_LAUNCH.launchOrder.includes(id);
 const foundingOrder = items => [...items].sort((a,b) => {
-  const i=WG_LAUNCH.founding.indexOf(a.id), j=WG_LAUNCH.founding.indexOf(b.id);
-  return (i<0?99:i)-(j<0?99:j);
+ const i=WG_LAUNCH.launchOrder.indexOf(a.id),j=WG_LAUNCH.launchOrder.indexOf(b.id);
+ return (i<0?99:i)-(j<0?99:j);
 });
-function collectionBuyable(id){return isFounding(id) && WG_LAUNCH.completeReady;}
-function bundleBuyable(id,bundleId){
-  return isFounding(id) && (bundleId==='VI_The_Complete_Collection'?WG_LAUNCH.completeReady:WG_LAUNCH.chaptersReady);
+const validOption = option => typeof option === 'string' && /^[A-Za-z0-9_-]+(?:%3D){0,2}$/.test(option);
+function completeCollectionUrl(id) {
+ const option=WG_LAUNCH.completeVariants[id];
+ return WG_LAUNCH.completeReadyIds.includes(id) && validOption(option) ? WG_LAUNCH.completeUrl+'?option='+option : null;
 }
-
-function etsyCollectionUrl(id) {
-  return WG_LAUNCH.etsyReady && collectionBuyable(id) ? (WG_LAUNCH.etsyListings[id] || null) : null;
+function collectionBuyable(id){return !!(completeCollectionUrl(id)||etsyCollectionUrl(id));}
+function bundleBuyable(id,bundleId){return bundleId==='VI_The_Complete_Collection' && collectionBuyable(id);}
+// Etsy readiness is independently verified; it cannot unlock Gumroad.
+function etsyCollectionUrl(id){return WG_LAUNCH.etsyListings[id] || null;}
+function premiumCollectionUrl(id) {
+ const option=WG_LAUNCH.premiumVariants[id];
+ return WG_LAUNCH.premiumReadyIds.includes(id) && validOption(option) ? WG_LAUNCH.premiumSignsUrl+'?option='+option : null;
 }

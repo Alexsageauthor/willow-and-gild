@@ -9,14 +9,6 @@ const WG_EDITORIAL = Object.freeze({
       "label": "The invitation",
       "copy": "Gather your matching stationery and make it your own."
     },
-    "V_The_Reception": {
-      "src": "assets/WG_Kyoto_V_The_Reception_Editorial_ea600594a1.jpg",
-      "alt": "Kyoto menu beside a knife at a serene wedding table setting",
-      "w": 1122,
-      "h": 1402,
-      "label": "The reception",
-      "copy": "Bring your wedding palette to the table with matching printed pieces."
-    },
     "IV_The_Ceremony": {
       "alt": "Kyoto A5 order of service resting on a stone bench near a branch of blossom",
       "w": 1122,
@@ -68,14 +60,6 @@ const WG_EDITORIAL = Object.freeze({
       "label": "A table inspired by olive groves",
       "copy": "Give the table your signature olive-grove aesthetic with a coordinating printed menu.",
       "src": "assets/WG_OliveGold_V_The_Reception_menu_Editorial_5005087513.jpg"
-    },
-    "II_The_Planning": {
-      "alt": "Olive & Gold wedding weekend itinerary beside a room key and linen pouch",
-      "w": 1122,
-      "h": 1402,
-      "label": "Welcome to the wedding weekend",
-      "copy": "Help visiting guests find their way with a matching wedding weekend itinerary.",
-      "src": "assets/WG_OliveGold_II_The_Planning_itinerary_Editorial_11a1581740.jpg"
     }
   },
   "BlueWillow": {
@@ -120,14 +104,6 @@ const WG_EDITORIAL = Object.freeze({
       "label": "The people beside you",
       "copy": "Ask your nearest and dearest to be part of your wedding with coordinating proposal stationery.",
       "src": "assets/WG_Conservatory_I_The_Announcement_proposal_Editorial_3c70144ca6.jpg"
-    },
-    "Ia_Your_Wedding_Online": {
-      "alt": "Conservatory digital invitation displayed on a phone in a botanical conservatory setting",
-      "w": 1122,
-      "h": 1402,
-      "label": "Your wedding, online",
-      "copy": "Share your matching digital invitation with guests who prefer a screen.",
-      "src": "assets/WG_Conservatory_Ia_Your_Wedding_Online_digital_Editorial_b7ba37e22e.jpg"
     }
   },
   "ArtDeco": {
@@ -146,14 +122,6 @@ const WG_EDITORIAL = Object.freeze({
       "h": 1402,
       "label": "The announcement",
       "copy": "Invite the people closest to you to share the beginning of your wedding story."
-    },
-    "Ia_Your_Wedding_Online": {
-      "alt": "Art Deco peacock motif digital invitation displayed on a phone in a black and gold setting",
-      "w": 1122,
-      "h": 1402,
-      "label": "A little glamour, online",
-      "copy": "Send the same Art Deco aesthetic digitally with a matching phone-ready invitation.",
-      "src": "assets/WG_ArtDeco_Ia_Your_Wedding_Online_digital_Editorial_f1b8222d1f.jpg"
     }
   },
   "Winter": {
@@ -165,14 +133,6 @@ const WG_EDITORIAL = Object.freeze({
       "label": "The invitation",
       "copy": "Gather your matching stationery and make it your own."
     },
-    "V_The_Reception": {
-      "alt": "Winter evergreen menu on a dinner plate beside correctly placed cutlery in candlelight",
-      "w": 1122,
-      "h": 1402,
-      "label": "A winter table",
-      "copy": "Bring the evergreen motif to the reception through matching printed menus.",
-      "src": "assets/WG_Winter_V_The_Reception_menu_Editorial_aedc34e5e9.jpg"
-    },
     "VI_With_Thanks": {
       "alt": "Winter anniversary keepsake letter on a warm candlelit writing surface",
       "w": 1122,
@@ -182,24 +142,7 @@ const WG_EDITORIAL = Object.freeze({
       "src": "assets/WG_Winter_VI_With_Thanks_anniversary_Editorial_bded390ee3.jpg"
     }
   },
-  "Woodlands": {
-    "V_The_Reception": {
-      "src": "assets/WG_Woodlands_V_The_Reception_Editorial_66328e6db0.jpg",
-      "alt": "Woodlands A5 oak branch menu on a candlelit dinner setting",
-      "w": 1122,
-      "h": 1402,
-      "label": "The reception",
-      "copy": "Bring your palette to the table with matching printed pieces."
-    },
-    "IV_The_Ceremony": {
-      "alt": "Woodlands typography-only A5 order of service on a wooden bench facing the woodland wedding aisle",
-      "w": 1122,
-      "h": 1402,
-      "label": "Quietly beautiful ceremony",
-      "copy": "Choose the minimalist order of service when you want the setting, rather than the illustration, to take centre stage.",
-      "src": "assets/WG_Woodlands_IV_The_Ceremony_minimal_Editorial_b4c0bc4736.jpg"
-    }
-  }
+  "Woodlands": {}
 });
 const WG_EDITORIAL_EXTRA = Object.freeze({
   "Winter": {

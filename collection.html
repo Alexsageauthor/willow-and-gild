@@ -124,6 +124,7 @@ footer{border-top:1px solid var(--stone);padding:56px 0 40px;text-align:center;c
 @media(max-width:850px){.bundles.editorial{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.bundles.editorial{grid-template-columns:1fr;gap:16px}.bcard.has-photo{display:grid;grid-template-columns:42% minmax(0,1fr);align-items:stretch}.bcard.has-photo .chapter-photo{width:100%;height:auto;min-height:0;aspect-ratio:4/5;object-fit:cover;align-self:center}.bcard.has-photo .chapter-copy{padding:16px 13px;align-self:center}.bcard.has-photo .chapter-copy b{font-size:1.18rem}.bcard.has-photo .chapter-copy span{font-size:.79rem}.bcard.has-photo .chapter-copy i{font-size:.62rem;margin-top:8px;letter-spacing:.07em}.story-grid.portraits{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.story-grid.portraits h3{font-size:1.1rem}.story-grid.portraits p{font-size:.76rem}}
 
+.editorial-feature-grid{display:grid;gap:24px;max-width:900px;margin:0 auto}.editorial-feature-grid figure{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;margin:0}.editorial-feature-grid img{width:100%;height:auto;display:block;aspect-ratio:4/5;object-fit:cover}.editorial-feature-grid figcaption{padding:clamp(12px,4vw,40px)}.editorial-feature-grid h3{font-size:clamp(1.6rem,3vw,2.25rem)}.editorial-feature-grid p{color:var(--soft);margin:12px 0}.editorial-feature-grid figcaption a{text-decoration:underline;text-underline-offset:4px}@media(max-width:580px){.editorial-feature-grid figure{grid-template-columns:1fr;gap:12px}.editorial-feature-grid img{max-width:440px;margin:0 auto}.editorial-feature-grid figcaption{padding:6px 12px;text-align:center}}
 </style>
 </head>
 <body>
@@ -142,6 +143,7 @@ footer{border-top:1px solid var(--stone);padding:56px 0 40px;text-align:center;c
 <script src="site.js"></script>
 <script src="collections.js"></script>
 <script src="launch.js"></script>
+<script src="editorial.js"></script>
 <script src="bundles.js"></script>
 <script>
 /* CACHE-BUST THE STABLE-NAMED VIEWS.
@@ -181,7 +183,7 @@ const id = new URLSearchParams(location.search).get('c') || 'Kyoto';
 const c  = COLLECTIONS.find(x => x.id === id) || COLLECTIONS[0];
 document.title = c.name + ' — Willow & Gild';
 
-const live = isFounding(c.id);
+const live = collectionBuyable(c.id);
 
 /* Every bundle is reachable from every collection page, carrying the
    collection through in the query string so the bundle shows in ITS colours. */
@@ -191,9 +193,9 @@ const photoMarkup = key => { const p=chapterPhoto(key); return p ? `<img class="
 const hasEditorial = !!chapterPhotos[c.id];
 const bundleCards = (typeof BUNDLES === 'undefined' ? [] : BUNDLES).map(x => `
   <a class="bcard${x.hero ? ' hero' : ''}${chapterPhoto(x.id) ? ' has-photo' : ''}" href="bundle.html?b=${x.id}&c=${c.id}">
-    ${photoMarkup(x.id)}<div class="chapter-copy"><b>${x.name}</b><span>${x.line}</span><i>NZ$${x.price}${x.pages && !x.hero ? ' &middot; ' + x.pages + ' pages' : ''}${!x.hero ? ' &middot; Coming soon' : ''}</i></div>
+    ${photoMarkup(x.id)}<div class="chapter-copy"><b>${x.name}</b><span>${x.line}</span><i>NZ$${x.price}${x.pages && !x.hero ? ' &middot; ' + x.pages + ' pages' : ''}${!x.hero ? ' &middot; Chapter preview' : live ? ' &middot; Available' : ' &middot; Preview'}</i></div>
   </a>`).join('');
-const premiumCard = `<a class="bcard hero${chapterPhoto('premium')?' has-photo':''}" href="large-format-signage.html?c=${c.id}">${photoMarkup('premium')}<div class="chapter-copy"><b>The Large Format Signage Collection</b><span>Matching Welcome and Find Your Seat · 22 PDFs · A1 59.4 × 84.1 cm · A2 42 × 59.4 cm</span><i>NZ$29 · Explore</i></div></a>`;
+const premiumCard = `<a class="bcard hero${chapterPhoto('premium')?' has-photo':''}" href="large-format-signage.html?c=${c.id}">${photoMarkup('premium')}<div class="chapter-copy"><b>The Large Format Signage Collection</b><span>Matching Welcome and Find Your Seat · 22 PDFs · A1 59.4 × 84.1 cm · A2 42 × 59.4 cm</span><i>NZ$29 · ${premiumCollectionUrl(c.id) ? "Available separately" : "Preview"}</i></div></a>`;
 
 /* FOUR VIEWS, AND ONLY THE ONES THAT EXIST.
    The plate is the table, the chair is the room, the hero is the drawing the
@@ -235,12 +237,14 @@ const views = VIEWS.map(([suf, label]) => `
    should not have to leave to buy. A button is only drawn if its link is
    actually filled in: a dead buy button costs more trust than a missing one. */
 const buttons = [
-  collectionBuyable(c.id) && c.gumroad ? `<a class="btn solid" href="${c.gumroad}" data-buy>Buy direct</a>` : '',
+  completeCollectionUrl(c.id) ? `<a class="btn solid" href="${completeCollectionUrl(c.id)}" data-buy>Buy direct</a>` : '',
   etsyCollectionUrl(c.id) ? `<a class="btn" href="${etsyCollectionUrl(c.id)}" data-buy>Buy on Etsy</a>` : '',
 ].filter(Boolean).join('');
 
 const seatingFeature = c.id === 'EnglishRose' ? `<section class="wrap"><div class="head"><p class="eyebrow">Plan it together</p><h2 class="serif">A little room to play</h2><div class="rule"></div></div><div class="story-grid portraits seating-feature"><figure><img src="assets/WG_EnglishRose_02-seating-planning_36ccb1a431.webp" width="1122" height="1402" loading="lazy" alt="Styled illustration of movable paper tables and guest name chips"><figcaption><h3>Make the room yours</h3><p>Arrange printable table and guest cutouts until the room feels right. When using different paper sizes, keep all pieces at the same print scale.</p></figcaption></figure><figure><div class="seating-copy"><p class="eyebrow">Plan with confidence</p><h3 class="serif" style="font-size:clamp(1.5rem,3vw,2.4rem)">From floor plan to place card.</h3><p>Try the interactive seating planner, or print the cutout designs included in the complete collection. Check your printer scaling and venue dimensions first.</p><p><a href="seating-planner.html">Open the interactive seating planner →</a></p><p><a href="bundle.html?b=V_The_Reception&amp;c=EnglishRose">Explore reception stationery →</a></p></div></figure></div><p class="story-note">AI-assisted styled scene; printable templates only. Exact cutout sizes are in the actual product files.</p></section>` : '';
 const story = c.id === "EnglishRose" ? `<section class="wrap"><div class="head"><p class="eyebrow">From yes to I do</p><h2 class="serif">Your wedding, beautifully yours</h2><div class="rule"></div></div><div class="story-grid portraits"><figure><a href="bundle.html?b=III_The_Invitation&amp;c=EnglishRose"><img src="assets/WG_EnglishRose_01-invitations_c96a80f081.webp" width="1122" height="1402" loading="lazy" alt="English Rose invitation stationery being assembled into matching envelopes"><figcaption><h3>Made personal</h3><p>Make the invitation your own.</p></figcaption></a></figure><figure><a href="bundle.html?b=VI_The_Complete_Collection&amp;c=EnglishRose"><img src="assets/WG_EnglishRose_00-couple_8f3502c3bc.webp" width="1122" height="1402" loading="lazy" alt="Fictional bride and groom together in a warm sunlit garden"><figcaption><h3>The wedding day</h3><p>A whole wedding, designed together.</p></figcaption></a></figure></div><p class="story-note">AI-assisted styled scenes using real collection designs as references and fictional couples. Digital templates only; props and decor are not included. See individual product previews for exact designs.</p></section>` : "";
+const editorialItems=Object.entries(WG_EDITORIAL[c.id] || {});
+const extraEditorial=editorialItems.length ? `<section class="wrap"><div class="head"><p class="eyebrow">A moment in the story</p><h2 class="serif">Your wedding, beautifully yours</h2><div class="rule"></div></div><div class="editorial-feature-grid">${editorialItems.map(([key,p])=>`<figure><a href="bundle.html?b=${key}&amp;c=${c.id}"><img src="${p.src}" alt="${p.alt}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"></a><figcaption><h3 class="serif">${p.label}</h3><p>${p.copy}</p><a href="bundle.html?b=${key}&amp;c=${c.id}">Explore the chapter</a></figcaption></figure>`).join('')}</div><p class="story-note">AI-assisted styled inspiration based on our stationery. Digital templates only; props and decor are not included. See product previews for exact artwork and sizes.</p></section>` : '';
 const products = live ? `
   <section class="wrap">
     <div class="head">
@@ -258,10 +262,10 @@ const products = live ? `
       <p class="eyebrow">The Complete Collection</p>
       <h2 class="serif" style="margin:12px 0 6px">${c.name}</h2>
       <p style="color:var(--soft);max-width:46ch;margin:0 auto 8px">
-        Five ZIP downloads with either purchase option: directly from your Gumroad receipt, or from the private download page linked in your Etsy order. Enter your names and wedding date once in Wedding Details Studio, then personalise editable PDFs in free desktop Adobe Acrobat Reader. Choose print, digital or both.
+        Five ZIP downloads. Follow the instructions in your Gumroad receipt or Etsy order to access your private buyer downloads. Enter your names and wedding date once in Wedding Details Studio, then personalise editable PDFs in free desktop Adobe Acrobat Reader. Choose print, digital or both.
       </p>
       <p style="color:var(--soft);max-width:46ch;margin:0 auto 26px">
-        The complete suite is NZ$119 before any applicable local tax and includes standard signage. Individual chapters will follow; the separate premium A1/A2 signage collection is available now.
+        The complete suite is NZ$119 before any applicable local tax and includes standard signage. Individual chapters are previews for now. The enhanced premium A1/A2 signage collection is a separate product${premiumCollectionUrl(c.id) ? " and available for this theme." : "; this theme is still being prepared."}
       </p>
       <div class="buyrow">${buttons}</div>
       ${(!buttons) ? '<p style="color:var(--soft);font-size:.85rem;margin-top:18px">Listings going live shortly.</p>' : ''}
@@ -299,6 +303,7 @@ document.getElementById('main').innerHTML = `
     <div class="views">${views}</div>
   </section>
   ${story}
+  ${extraEditorial}
   ${seatingFeature}
 
   <section class="wrap">
@@ -307,20 +312,20 @@ document.getElementById('main').innerHTML = `
       <h2 class="serif">Eight ways in</h2>
       <div class="rule"></div>
       <p style="color:var(--soft);max-width:52ch;margin:14px auto 0">
-        The complete collection is available for our founding themes. Individual chapters are shown as previews and will be released separately after final checks.
+        ${live ? "The Complete Collection is available now." : "The Complete Collection is shown as a preview until its release checks are complete."} Individual chapters are previews and will be released separately after their own delivery checks.
       </p>
     </div>
-    <div class="bundles${hasEditorial ? ' editorial' : ''}">${bundleCards}${isFounding(c.id)?premiumCard:''}</div>${hasEditorial ? '<p class="story-note">AI-assisted lifestyle scenes inspired by our actual stationery, with fictional couples. Digital templates only; props and decor are not included. See the product previews for exact artwork and sizes.</p>' : ''}
+    <div class="bundles${hasEditorial ? ' editorial' : ''}">${bundleCards}${isLaunchCollection(c.id)?premiumCard:''}</div>${hasEditorial ? '<p class="story-note">AI-assisted lifestyle scenes inspired by our actual stationery, with fictional couples. Digital templates only; props and decor are not included. See the product previews for exact artwork and sizes.</p>' : ''}
   </section>
   ${products}
   <section class="wrap">
     <div class="head"><p class="eyebrow">Also in the house</p><div class="rule"></div></div>
     <div class="more">
       ${COLLECTIONS.filter(x => x.id !== c.id).slice(0, 4).map(x => `
-        <a class="mini ${isFounding(x.id) ? 'live' : ''}" href="collection.html?c=${x.id}">
+        <a class="mini ${collectionBuyable(x.id) ? 'live' : ''}" href="collection.html?c=${x.id}">
           <div class="art"><img src="assets/${x.id}.webp?v=${V}" alt="${x.name}" loading="lazy"></div>
           <h3 class="serif">${x.name}</h3>
-          <span>${isFounding(x.id) ? 'Available' : 'Coming soon'}</span>
+          <span>${collectionBuyable(x.id) ? 'Available' : 'Coming soon'}</span>
         </a>`).join('')}
     </div>
   </section>`;

@@ -247,7 +247,7 @@ footer .brand img{height:26px}
 <section id="collections" class="wrap">
   <div class="head rv">
     <p class="eyebrow">The Collections</p>
-    <h2><span data-collection-count="cap">Eighteen</span> worlds, five founding collections</h2>
+    <h2><span data-collection-count="cap">Eighteen</span> worlds, <span id="ready-count">five</span> ready to shop</h2>
     <div class="rule"></div>
     <div class="journey-strip">
       <span>Get engaged</span><span class="arr">→</span>
@@ -258,7 +258,7 @@ footer .brand img{height:26px}
       <span>Reception</span><span class="arr">→</span>
       <span>Thank everyone</span>
     </div>
-    <p>Choose your wedding aesthetic first. Explore our five founding collections, with the rest of the house following after final checks. Our five founding complete stationery suites and matching large-format signage sets are available now.</p>
+    <p>Choose your wedding aesthetic first. Explore all eighteen palettes. <span id="ready-copy">Our complete wedding stationery suites are available in selected collections now.</span> Preview the whole house while more collections complete final release checks.</p>
   </div>
 
   <!-- PICK AND MIX, SAID PLAINLY AND EARLY.
@@ -272,9 +272,7 @@ footer .brand img{height:26px}
     <h3 class="serif">Nothing here is all or nothing</h3>
     <p>Choose a whole collection today; individual chapters will follow. Every chapter
        includes all of its designs, so you print only the pieces you want — six
-       table numbers, five place cards, three menus. And mix <em>across</em> collections too: Kyoto
-       invitations with Olive&nbsp;&amp;&nbsp;Gold signage is a decision, not a
-       mistake. Every collection shares the same paper, the same measures and
+       table numbers, five place cards, three menus. When separate chapter purchases are released, you can also mix <em>across</em> collections: Kyoto invitations with Olive&nbsp;&amp;&nbsp;Gold signage, for example. Every collection shares the same paper, the same measures and
        the same fillable fields, so pieces sit together whichever way you
        combine them.</p>
   </div>
@@ -283,9 +281,9 @@ footer .brand img{height:26px}
 
 <section class="wrap" id="premium-signage">
   <div class="head"><p class="eyebrow">The Large Format Signage Collection</p><h2 class="serif">A beautiful welcome. A place for everyone.</h2><div class="rule"></div>
-  <p>Matching Welcome and Find Your Seat signage, with genuine A1 and A2 artwork, editable PDFs and completed seating examples.</p></div>
+  <p>Matching Welcome and Find Your Seat signage, with genuine A1 and A2 artwork, editable PDFs and completed seating examples. The premium suite is sold separately from the Complete Collection and available in selected collections.</p></div>
   <a href="large-format-signage.html" style="display:block;max-width:1000px;margin:0 auto"><img src="assets/premium-signage/founding-five-cover.jpg" alt="Five coordinated Willow &amp; Gild welcome signs and seating plans" style="width:100%;height:auto;border:1px solid var(--stone)" loading="lazy"></a>
-  <div class="buyrow" style="text-align:center;margin-top:24px"><a class="btn" href="large-format-signage.html">Shop large-format signs · NZ$29</a></div>
+  <div class="buyrow" style="text-align:center;margin-top:24px"><a class="btn" href="large-format-signage.html">Explore large-format signs · NZ$29</a></div>
 </section>
 
 <section class="promise">
@@ -384,8 +382,12 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 
 /* ---- collections grid, built from the one data file ---- */
 const grid = document.getElementById('grid');
+const readyCount=COLLECTIONS.filter(c=>collectionBuyable(c.id)).length;
+const readyWord=readyCount===9?'nine':readyCount===5?'five':String(readyCount);
+document.getElementById('ready-count').textContent=readyWord;
+document.getElementById('ready-copy').textContent=readyWord.replace(/^./,x=>x.toUpperCase())+' complete wedding stationery suites are available now.';
 grid.innerHTML = foundingOrder(COLLECTIONS).map(c => {
-  const live = isFounding(c.id);
+  const live = collectionBuyable(c.id);
   const inner = `
     <div class="art"><img src="assets/${c.id}.webp?v=${ASSET_V}" alt="${c.name} collection" loading="lazy"></div>
     <div class="body">
@@ -425,7 +427,7 @@ grid.innerHTML = foundingOrder(COLLECTIONS).map(c => {
            swatch the algorithm will not touch. The ring is drawn with box-shadow for
            the same reason — a border colour is rewritten, an inset shadow is not. -->
       <div class="swatch">${dotImg(c.swatch?c.swatch[0]:c.ink,30)}${dotImg(c.swatch?c.swatch[1]:c.gold,30)}${dotImg(c.swatch?c.swatch[2]:(c.band||c.gold),30)}</div>
-      <span class="tag">${live ? (collectionBuyable(c.id) ? 'Shop the collection' : 'Founding collection · Preview') : 'Coming next'}</span>
+      <span class="tag">${live ? 'Shop the collection' : isLaunchCollection(c.id) ? 'Collection preview · Coming soon' : 'Coming next'}</span>
     </div>`;
   return `<a class="card ${live ? 'live' : 'soon'} rv" href="collection.html?c=${c.id}">${inner}</a>`;
 }).join('');

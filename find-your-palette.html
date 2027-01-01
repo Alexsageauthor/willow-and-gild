@@ -107,7 +107,7 @@ html{color-scheme:light only;background:#F8F6F2}
      collections that already live in them.</p>
 
   <p class="step">Choose one or two</p>
-  <label style="display:block;text-align:center;margin:8px 0 15px;color:var(--muted);font-size:13px"><input type="checkbox" id="allCollections"> Include all eighteen collection previews</label>
+  <label style="display:block;text-align:center;margin:8px 0 15px;color:var(--muted);font-size:13px"><input type="checkbox" id="allCollections"> Include all eighteen collections and previews</label>
   <div class="tones" id="tones"></div>
   <div class="chosen" id="chosen"></div>
 
@@ -205,13 +205,13 @@ function paint(){
 }
 
 function render(){
-  const all=foundingOrder(COLLECTIONS).filter(c=>document.getElementById('allCollections').checked||isFounding(c.id));
+  const all=foundingOrder(COLLECTIONS).filter(c=>document.getElementById('allCollections').checked||isLaunchCollection(c.id));
   const list = picked.length
     ? all.map(c=>({c,s:score(c)})).sort((a,b)=>a.s-b.s).slice(0,3)
     : all.slice(0,3).map(c=>({c,s:null}));
 
   document.getElementById('results').innerHTML = list.map(({c,s})=>{
-    const live=isFounding(c.id);
+    const live=collectionBuyable(c.id);
     const href='collection.html?c='+encodeURIComponent(c.id);
     const word = s===null?'' : s<12?'a close match' : s<25?'a near neighbour':'a warmer cousin';
     return `<a class="card" href="${href}">
@@ -229,7 +229,7 @@ function render(){
       <div class="strip">${dotImg(c.swatch?c.swatch[0]:c.ink,26)}${dotImg(c.swatch?c.swatch[1]:c.gold,26)}${dotImg(c.swatch?c.swatch[2]:(c.band||c.gold),26)}</div>
       <div class="meta">
         ${word?'<span class="verdict">'+word+'</span>':''}
-        <h3>${c.name}${live?'':'<span class="soon">coming next</span>'}</h3>
+        <h3>${c.name}${live?'':'<span class="soon">preview</span>'}</h3>
         <p>${c.line||''}</p>
       </div></a>`;
   }).join('');

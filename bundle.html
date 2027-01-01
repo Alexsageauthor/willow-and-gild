@@ -172,6 +172,8 @@ footer{border-top:1px solid var(--stone);padding:52px 0 38px;text-align:center;c
   color:var(--gold);text-align:left}
 .phase:first-child{margin-top:0;padding-top:0;border-top:0}
   figure.item.gone{display:none}
+
+.chapter-story{max-width:880px;margin:0 auto 34px;padding:24px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center}.chapter-story img{width:100%;height:auto;display:block}.chapter-story p{color:var(--soft);font-size:.93rem}.chapter-story small{display:block;font-size:.75rem;color:var(--soft);margin-top:12px}@media(max-width:640px){.chapter-story{grid-template-columns:1fr;gap:15px}.chapter-story img{max-width:430px;margin:auto}}
 </style>
 </head>
 <body>
@@ -278,6 +280,9 @@ function nextPortrait(img) {
   else { const f = img.closest('figure'); if (f) f.remove(); }
 }
 
+const STORY_SHOTS = {"I_The_Announcement": {"src": "WG_EnglishRose_05-engagement_5dffa5404b.webp", "label": "The Announcement", "copy": "The moment you say yes.", "alt": "Fictional engaged couple sitting together in a sunlit garden"}, "III_The_Invitation": {"src": "WG_EnglishRose_01-invitations_c96a80f081.webp", "label": "The Invitation", "copy": "Print your matching cards and make them yours.", "alt": "Hand assembling an English Rose invitation in a matching envelope"}, "V_The_Reception": {"src": "WG_EnglishRose_02-seating-planning_36ccb1a431.webp", "label": "The Reception", "copy": "Move the guest chips around the tables, until the room feels right.", "alt": "Two people arranging cut-out tables and guest name chips on a wedding floor plan"}, "VI_The_Complete_Collection": {"src": "WG_EnglishRose_00-couple_8f3502c3bc.webp", "label": "The Complete Collection", "copy": "A whole wedding, designed together.", "alt": "Fictional bride and groom together in a warm sunlit garden"}};
+const pick = c.id === "EnglishRose" ? STORY_SHOTS[b.id] : null;
+const chapterStory = pick ? `<section class="chapter-story"><img src="assets/${pick.src}" width="1122" height="1402" alt="${pick.alt}" loading="lazy"><div><p class="eyebrow">A moment in the story</p><h2 class="serif">${pick.label}</h2><p>${pick.copy}</p><small>AI-assisted styled inspiration; fictional couple. Digital templates only; props and decor not included.</small></div></section>` : "";
 document.getElementById('main').innerHTML = `
   <figure class="portrait">
     <img src="${PORTRAIT[0]}" alt="${b.name} — what is inside" loading="eager"
@@ -296,6 +301,8 @@ document.getElementById('main').innerHTML = `
       <div class="fact"><b>A4 · US</b><span>Both sizes</span></div>
     </div>
   </div>
+
+  ${chapterStory}
 
   <!-- THE SHOTS RAIL IS GONE. It was a horizontally scrolling strip of the
        same square product photos the portrait and the icon grid now cover

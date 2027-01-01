@@ -348,8 +348,8 @@ document.getElementById('main').innerHTML = `
         <p>After purchase, follow your receipt or order instructions to access your private buyer downloads. Unzip files on a computer; nothing physical is shipped.</p></div>
       <div class="step"><span class="n">TWO</span><b>Type your details</b>
         <p>Use free desktop Adobe Acrobat Reader for fillable PDFs. The Wedding Details Studio in the refreshed complete collection can personalise supported shared fields; other details remain editable.</p></div>
-      <div class="step"><span class="n">THREE</span><b>Print</b>
-        <p>At home, at a copy shop, or send the file to a printer. A4 and US Letter are both included, with a print guide that tells them exactly what they need.</p></div>
+      <div class="step"><span class="n">THREE</span><b>${b.id === 'Ia_Your_Wedding_Online' || b.id === 'VI_The_Complete_Collection' ? 'Print or share' : 'Print'}</b>
+        <p>${b.id === 'Ia_Your_Wedding_Online' ? 'Send your digital invitation and share your wedding website once you have set up hosting and the RSVP form. Printing is optional.' : b.id === 'VI_The_Complete_Collection' ? 'Print the selected pieces at home or with a printer, following the included print guide. Share your digital invitations and wedding website link for guests who prefer a screen.' : 'At home, at a copy shop, or send the file to a printer. A4 and US Letter are both included, with a print guide that tells them exactly what they need.'}</p></div>
     </div>
   </section>
 
@@ -370,7 +370,7 @@ document.getElementById('main').innerHTML = `
     <div class="more">
       ${BUNDLES.filter(x => x.id !== b.id).slice(0, 4).map(x => `
         <a class="mini" href="bundle.html?b=${x.id}&c=${c.id}">
-          <b>${x.name}</b><span>${x.line}</span><i>NZ$${x.price}</i>
+          <b>${x.name}</b><span>${x.line}</span><i>${!x.hero ? 'Indicative ' : ''}NZ${x.price}</i>
         </a>`).join('')}
     </div>
   </section>`;

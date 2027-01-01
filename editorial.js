@@ -170,7 +170,7 @@ const WG_EDITORIAL_EXTRA = Object.freeze({
     ]
   }
 });
-const editorialMoments = (theme,chapter) => [WG_EDITORIAL[theme]?.[chapter], ...(WG_EDITORIAL_EXTRA[theme]?.[chapter] || [])].filter(Boolean);
+
 const WG_PREMIUM_ART = Object.freeze({
   "Conservatory": {
     "welcome": "assets/WG_Conservatory_premium_welcome_4b21cb49ff.webp",

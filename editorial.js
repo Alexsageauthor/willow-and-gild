@@ -134,12 +134,12 @@ const WG_EDITORIAL = Object.freeze({
       "copy": "Gather your matching stationery and make it your own."
     },
     "VI_With_Thanks": {
-      "alt": "Winter anniversary keepsake letter on a warm candlelit writing surface",
+      "alt": "Actual Winter A4 anniversary keepsake letter on a candlelit desk beside a pencil",
       "w": 1122,
       "h": 1402,
       "label": "A letter for the years ahead",
       "copy": "Keep a thoughtful wedding-day letter to revisit on a future anniversary. A4 printable letter (21 × 29.7 cm).",
-      "src": "assets/WG_Winter_VI_With_Thanks_anniversary_Editorial_bded390ee3.jpg"
+      "src": "assets/WG_Winter_Anniversary_Exact_A4_Editorial_Close_12c58c9dc7.jpg"
     }
   },
   "Woodlands": {}

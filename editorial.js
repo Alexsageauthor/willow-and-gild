@@ -138,7 +138,7 @@ const WG_EDITORIAL = Object.freeze({
       "w": 1122,
       "h": 1402,
       "label": "A letter for the years ahead",
-      "copy": "Keep a thoughtful wedding-day letter to revisit on a future anniversary.",
+      "copy": "Keep a thoughtful wedding-day letter to revisit on a future anniversary. A4 printable letter (21 × 29.7 cm).",
       "src": "assets/WG_Winter_VI_With_Thanks_anniversary_Editorial_bded390ee3.jpg"
     }
   },
@@ -197,3 +197,6 @@ delete WG_EDITORIAL.Winter.III_The_Invitation;
 
 // Hold earlier styled scenes where the product / prop scale is not reliable. Keep native previews and verified exact-artwork photos.
 for (const [theme, chapter] of [["Kyoto","III_The_Invitation"],["MidCentury","VI_With_Thanks"],["MidCentury","II_The_Planning"],["MidCentury","III_The_Invitation"],["BlueWillow","VI_With_Thanks"],["BlueWillow","III_The_Invitation"],["Conservatory","I_The_Announcement"]]) { delete WG_EDITORIAL[theme][chapter]; }
+
+// Keep foreground people and hands out of marketing imagery; retain native previews.
+for (const [theme, chapter] of [["ArtDeco","I_The_Announcement"],["BlueWillow","IV_The_Ceremony"],["OliveGold","Ia_Your_Wedding_Online"]]) { delete WG_EDITORIAL[theme][chapter]; }

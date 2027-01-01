@@ -84,14 +84,14 @@ section + section{padding-top:clamp(40px,5vw,64px)}
 .btn.solid:hover{background:transparent;color:var(--ink)}
 .buyrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .views{display:grid;gap:clamp(18px,2.6vw,34px);
-       grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+       grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 .view{margin:0;text-align:center}
 .view img{width:100%;transition:transform .6s cubic-bezier(.2,.7,.3,1)}
 .view a{display:block;overflow:hidden}
 .view a:hover img{transform:scale(1.03)}
 .view figcaption{margin-top:14px;margin-bottom:6px;font-size:.66rem;letter-spacing:.24em;
                  text-transform:uppercase;color:var(--soft)}
-.bundles{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.bundles{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .bcard{border:1px solid var(--stone);padding:22px;transition:border-color .3s,transform .3s;display:block}
 .bcard:hover{border-color:var(--gold);transform:translateY(-2px)}
 .bcard.hero{border-color:var(--gold);background:var(--linen)}
@@ -193,7 +193,7 @@ const photoMarkup = key => { const p=chapterPhoto(key); return p ? `<img class="
 const hasEditorial = !!chapterPhotos[c.id];
 const bundleCards = (typeof BUNDLES === 'undefined' ? [] : BUNDLES).map(x => `
   <a class="bcard${x.hero ? ' hero' : ''}${chapterPhoto(x.id) ? ' has-photo' : ''}" href="bundle.html?b=${x.id}&c=${c.id}">
-    ${photoMarkup(x.id)}<div class="chapter-copy"><b>${x.name}</b><span>${x.line}</span><i>NZ$${x.price}${x.pages && !x.hero ? ' &middot; ' + x.pages + ' pages' : ''}${!x.hero ? ' &middot; Chapter preview' : live ? ' &middot; Available' : ' &middot; Preview'}</i></div>
+    ${photoMarkup(x.id)}<div class="chapter-copy"><b>${x.name}</b><span>${x.line}</span><i>${!x.hero ? 'Indicative ' : ''}NZ${x.price}${x.pages && !x.hero ? ' &middot; ' + x.pages + ' pages' : ''}${!x.hero ? ' &middot; Chapter preview' : live ? ' &middot; Available' : ' &middot; Preview'}</i></div>
   </a>`).join('');
 const premiumCard = `<a class="bcard hero${chapterPhoto('premium')?' has-photo':''}" href="large-format-signage.html?c=${c.id}">${photoMarkup('premium')}<div class="chapter-copy"><b>The Large Format Signage Collection</b><span>Matching Welcome and Find Your Seat · 22 PDFs · A1 59.4 × 84.1 cm · A2 42 × 59.4 cm</span><i>NZ$29 · ${premiumCollectionUrl(c.id) ? "Available separately" : "Preview"}</i></div></a>`;
 
@@ -253,7 +253,7 @@ const products = live ? `
       <div class="rule"></div>
     </div>
     <div class="list">
-      ${KYOTO_PRODUCTS.map(([t,d]) => `<div class="row"><h3 class="serif">${t}</h3><p>${d}</p></div>`).join('')}
+      ${KYOTO_PRODUCTS.map(([t,d]) => `<div class="row"><h3 class="serif">${t}</h3><p>${t === 'The Wedding Website Kit' ? 'A matching one-page website kit with RSVP and guest book forms. Hosting and RSVP setup are required.' : d}</p></div>`).join('')}
     </div>
   </section>
 
@@ -262,7 +262,7 @@ const products = live ? `
       <p class="eyebrow">The Complete Collection</p>
       <h2 class="serif" style="margin:12px 0 6px">${c.name}</h2>
       <p style="color:var(--soft);max-width:46ch;margin:0 auto 8px">
-        Five ZIP downloads. Follow the instructions in your ${completeCollectionUrl(c.id) ? "Gumroad receipt or Etsy order" : "Etsy order"} to access your private buyer downloads. Enter your names and wedding date once in Wedding Details Studio, then personalise editable PDFs in free desktop Adobe Acrobat Reader. Choose print, digital or both.
+        Five ZIP downloads. Digital files only; nothing physical is shipped. Follow the instructions in your ${completeCollectionUrl(c.id) ? "Gumroad receipt or Etsy order" : "Etsy order"} to access your private buyer downloads. Enter your names and wedding date once in Wedding Details Studio, then personalise editable PDFs in free desktop Adobe Acrobat Reader. Choose print, digital or both.
       </p>
       <p style="color:var(--soft);max-width:46ch;margin:0 auto 26px">
         The complete suite is NZ$119 before any applicable local tax and includes standard signage. Individual chapters are previews for now. The enhanced premium A1/A2 signage collection is a separate product${premiumCollectionUrl(c.id) ? " and available for this theme." : "; this theme is still being prepared."}

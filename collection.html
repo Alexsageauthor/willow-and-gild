@@ -112,7 +112,7 @@ footer{border-top:1px solid var(--stone);padding:56px 0 40px;text-align:center;c
 /* Editorial chapter cards. Photographs are styled illustrations; exact product views remain. */
 .bundles.editorial{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(15px,2.5vw,28px)}
 .bcard.has-photo{padding:0;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.bcard.has-photo .chapter-photo{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center;transition:transform .4s ease}
+.bcard.has-photo .chapter-photo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center;transition:transform .4s ease}
 .bcard.has-photo:hover .chapter-photo{transform:scale(1.015)}
 .bcard.has-photo .chapter-copy{display:block;padding:clamp(13px,2vw,24px);flex:1}
 .bcard.has-photo .chapter-copy b{font-size:clamp(1.25rem,1.7vw,1.65rem);line-height:1.15;letter-spacing:0}
@@ -120,7 +120,7 @@ footer{border-top:1px solid var(--stone);padding:56px 0 40px;text-align:center;c
 .bcard.has-photo .chapter-copy i{line-height:1.55;letter-spacing:.12em}
 .story-grid.portraits{grid-template-columns:repeat(2,minmax(0,1fr));max-width:920px;margin:auto}.story-grid.portraits img{aspect-ratio:4/5}
 @media(max-width:850px){.bundles.editorial{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:580px){.bundles.editorial{grid-template-columns:1fr;gap:16px}.bcard.has-photo{display:grid;grid-template-columns:42% minmax(0,1fr);align-items:stretch}.bcard.has-photo .chapter-photo{width:100%;height:100%;min-height:180px;object-fit:cover}.bcard.has-photo .chapter-copy{padding:16px 13px;align-self:center}.bcard.has-photo .chapter-copy b{font-size:1.18rem}.bcard.has-photo .chapter-copy span{font-size:.79rem}.bcard.has-photo .chapter-copy i{font-size:.62rem;margin-top:8px;letter-spacing:.07em}.story-grid.portraits{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.story-grid.portraits h3{font-size:1.1rem}.story-grid.portraits p{font-size:.76rem}}
+@media(max-width:580px){.bundles.editorial{grid-template-columns:1fr;gap:16px}.bcard.has-photo{display:grid;grid-template-columns:42% minmax(0,1fr);align-items:stretch}.bcard.has-photo .chapter-photo{width:100%;height:auto;min-height:0;aspect-ratio:4/5;object-fit:cover;align-self:center}.bcard.has-photo .chapter-copy{padding:16px 13px;align-self:center}.bcard.has-photo .chapter-copy b{font-size:1.18rem}.bcard.has-photo .chapter-copy span{font-size:.79rem}.bcard.has-photo .chapter-copy i{font-size:.62rem;margin-top:8px;letter-spacing:.07em}.story-grid.portraits{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.story-grid.portraits h3{font-size:1.1rem}.story-grid.portraits p{font-size:.76rem}}
 
 </style>
 </head>
@@ -189,7 +189,7 @@ const photoMarkup = key => { const p=chapterPhoto(key); return p ? `<img class="
 const hasEditorial = !!chapterPhotos[c.id];
 const bundleCards = (typeof BUNDLES === 'undefined' ? [] : BUNDLES).map(x => `
   <a class="bcard${x.hero ? ' hero' : ''}${chapterPhoto(x.id) ? ' has-photo' : ''}" href="bundle.html?b=${x.id}&c=${c.id}">
-    ${photoMarkup(x.id)}<div class="chapter-copy"><b>${x.name}</b><span>${x.line}</span><i>NZ$${x.price}${x.pages && !x.hero ? ' &middot; ' + x.pages + ' pages' : ''}</i></div>
+    ${photoMarkup(x.id)}<div class="chapter-copy"><b>${x.name}</b><span>${x.line}</span><i>NZ$${x.price}${x.pages && !x.hero ? ' &middot; ' + x.pages + ' pages' : ''}${!x.hero ? ' &middot; Coming soon' : ''}</i></div>
   </a>`).join('');
 const premiumCard = `<a class="bcard hero${chapterPhoto('premium')?' has-photo':''}" href="large-format-signage.html?c=${c.id}">${photoMarkup('premium')}<div class="chapter-copy"><b>The Large Format Signage Collection</b><span>Matching Welcome and Find Your Seat · 22 PDFs · exact A1 and A2 formats</span><i>NZ$29 · Explore</i></div></a>`;
 
@@ -317,7 +317,7 @@ document.getElementById('main').innerHTML = `
         <a class="mini ${isFounding(x.id) ? 'live' : ''}" href="collection.html?c=${x.id}">
           <div class="art"><img src="assets/${x.id}.webp?v=${V}" alt="${x.name}" loading="lazy"></div>
           <h3 class="serif">${x.name}</h3>
-          <span>${x.status === 'live' ? 'Available' : 'Coming soon'}</span>
+          <span>${isFounding(x.id) ? 'Available' : 'Coming soon'}</span>
         </a>`).join('')}
     </div>
   </section>`;

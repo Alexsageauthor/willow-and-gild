@@ -4,8 +4,9 @@
 const WG_LAUNCH = Object.freeze({
   founding: ['EnglishRose','Kyoto','MidCentury','OliveGold','BlueWillow'],
   // Set these independently only after their verified publisher/receipt tests.
-  completeReady: false,
+  completeReady: true,
   chaptersReady: false,
+  etsyReady: false,
   premiumSignsReady: true,
   premiumSignsUrl: 'https://willowandgild.gumroad.com/l/tllttb',
   premiumPrice: 29,

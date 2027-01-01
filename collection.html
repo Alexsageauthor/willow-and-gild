@@ -215,7 +215,7 @@ const views = VIEWS.map(([suf, label]) => `
    actually filled in: a dead buy button costs more trust than a missing one. */
 const buttons = [
   collectionBuyable(c.id) && c.gumroad ? `<a class="btn solid" href="${c.gumroad}" data-buy>Buy direct</a>` : '',
-  collectionBuyable(c.id) && c.etsy ? `<a class="btn" href="${c.etsy}" data-buy>Buy on Etsy</a>` : '',
+  WG_LAUNCH.etsyReady && collectionBuyable(c.id) && c.etsy ? `<a class="btn" href="${c.etsy}" data-buy>Buy on Etsy</a>` : '',
 ].filter(Boolean).join('');
 
 const products = live ? `
@@ -235,10 +235,10 @@ const products = live ? `
       <p class="eyebrow">The Complete Collection</p>
       <h2 class="serif" style="margin:12px 0 6px">${c.name}</h2>
       <p style="color:var(--soft);max-width:46ch;margin:0 auto 8px">
-        Digital download. Personalise fillable PDFs in free desktop Adobe Acrobat Reader, then choose print or digital sharing as appropriate.
+        Five ZIP downloads directly from your Gumroad receipt. Enter your names and wedding date once in Wedding Details Studio, then personalise editable PDFs in free desktop Adobe Acrobat Reader. Choose print, digital or both.
       </p>
       <p style="color:var(--soft);max-width:46ch;margin:0 auto 26px">
-        Choose the complete collection or a smaller chapter as required. The separate premium A1 and A2 signage collection is also available to preview.
+        The complete suite is NZ$119 and includes standard signage. Individual chapters will follow; the separate premium A1/A2 signage collection is available now.
       </p>
       <div class="buyrow">${buttons}</div>
       ${(!buttons) ? '<p style="color:var(--soft);font-size:.85rem;margin-top:18px">Listings going live shortly.</p>' : ''}

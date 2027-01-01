@@ -28,16 +28,19 @@ const WG_LAUNCH = Object.freeze({
     Winter: "https://www.etsy.com/nz/listing/4653048803/winter-complete-wedding-stationery",
     Woodlands: "https://www.etsy.com/nz/listing/4653043060/woodlands-complete-wedding-stationery"
   }),
-  premiumReadyIds: Object.freeze(['EnglishRose','Kyoto','MidCentury','OliveGold','BlueWillow']),
+  premiumReadyIds: Object.freeze(["EnglishRose","Kyoto","MidCentury","OliveGold","BlueWillow","Conservatory","ArtDeco","Winter","Woodlands"]),
   premiumSignsUrl: 'https://willowandgild.gumroad.com/l/tllttb',
   premiumPrice: 29,
   premiumVariants: Object.freeze({
-    EnglishRose:'jFBAkaH9NriUCPjN_kT_vg%3D%3D',
-    Kyoto:'KGruTt5EFYRaGQ2u0B81Xg%3D%3D',
-    MidCentury:'yHJtlpXyiUwDS1ONQYR6fQ%3D%3D',
-    OliveGold:'b5wATXQxS_Fq3f-Ud0qqEQ%3D%3D',
-    BlueWillow:'ECrnWzGJ4sbqoUbx9ijGZQ%3D%3D'
-    // No placeholders: exact four new option IDs needed before purchase.
+    EnglishRose: "jFBAkaH9NriUCPjN_kT_vg%3D%3D",
+    Kyoto: "KGruTt5EFYRaGQ2u0B81Xg%3D%3D",
+    MidCentury: "yHJtlpXyiUwDS1ONQYR6fQ%3D%3D",
+    OliveGold: "b5wATXQxS_Fq3f-Ud0qqEQ%3D%3D",
+    BlueWillow: "ECrnWzGJ4sbqoUbx9ijGZQ%3D%3D",
+    Conservatory: "IdjDD5Cnb6tptgzlBgKhhA%3D%3D",
+    ArtDeco: "64VI-hIX3_0IGyjbAp7QAA%3D%3D",
+    Winter: "8HOWQJy1UoC2PsIzudXPtA%3D%3D",
+    Woodlands: "mr8Jz_p92hBzD8oxQG3n_Q%3D%3D"
   })
 });
 const isLaunchCollection = id => WG_LAUNCH.launchOrder.includes(id);

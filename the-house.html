@@ -54,6 +54,7 @@ section{padding:34px 0 10px}
 .item img{width:100%;height:auto;display:block;transition:transform .5s ease}
 .item:hover{border-color:var(--gold);transform:translateY(-2px)}
 .item:hover img{transform:scale(1.04)}
+.item .availability{position:absolute;top:5px;left:5px;padding:3px 5px;background:rgba(255,255,255,.94);color:var(--soft);font:600 .58rem/1.2 system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap;border:1px solid var(--stone)}
 
 /* THE NAME IS ALWAYS THERE ON TOUCH, AND ONLY ON HOVER ON A POINTER.
    A caption that only exists on hover is invisible on a phone, and most of the
@@ -89,6 +90,7 @@ footer p{color:var(--soft);font-size:.72rem;letter-spacing:.1em;margin:0}
     <div class="rule"></div>
     <p>Every collection is drawn from the same set of pieces. Seeing them side by
        side is the quickest way to find the one that is yours.</p>
+    <p id="house-readiness" style="margin-top:12px">Nine Complete suites are available now; the remaining collections are previews.</p>
   </div>
 
   <div id="families"></div>
@@ -97,8 +99,11 @@ footer p{color:var(--soft);font-size:.72rem;letter-spacing:.1em;margin:0}
 </div>
 
 <script src="collections.js"></script>
+<script src="launch.js"></script>
 <script>
 const V = ASSET_V;
+const houseReady = COLLECTIONS.filter(c => collectionBuyable(c.id)).length;
+document.getElementById('house-readiness').textContent = `${houseReady} Complete suites are available now; the remaining collections are previews.`;
 
 /* THE FAMILIES, IN THE ORDER THEY EARN ATTENTION. The plate first because it is
    the card image and therefore the thing already recognised; the hero second
@@ -118,8 +123,9 @@ document.getElementById('families').innerHTML = FAMILIES.map(([suf,title,note]) 
     <p class="note">${note}</p>
     <div class="family">
       ${COLLECTIONS.map(c => `
-        <a class="item" href="collection.html?c=${c.id}" title="${c.name}">
+        <a class="item" href="collection.html?c=${c.id}" title="${c.name} — ${collectionBuyable(c.id) ? 'Available' : 'Preview'}">
           <img src="assets/${c.id}${suf}.webp?v=${V}" alt="${c.name} — ${title}" loading="lazy">
+          ${suf === '' ? `<span class="availability">${collectionBuyable(c.id) ? 'Available' : 'Preview'}</span>` : ''}
           <div class="over">${c.name}</div>
           <div class="cap">${c.name}</div>
         </a>`).join('')}

@@ -102,6 +102,7 @@ section{padding:clamp(56px,8vw,104px) 0}
 .card.live:hover{border-color:var(--gold);transform:translateY(-4px)}
 .card .art{aspect-ratio:1/1;overflow:hidden;
            display:flex;align-items:center;justify-content:center}
+.card .art[style]{background:linear-gradient(145deg,color-mix(in srgb,var(--collection-band) 84%,#F8F6F2),var(--collection-band));background-color:var(--collection-band)}
 .card .art img{width:82%;transition:transform 1.1s cubic-bezier(.2,.7,.3,1)}
 .card.live:hover .art img{transform:scale(1.055)}
 .card .body{padding:26px 26px 30px;text-align:center}
@@ -191,7 +192,7 @@ footer .brand img{height:26px}
 .hero .cta-row{justify-content:flex-start;margin-top:26px;gap:10px}.hero .btn{padding:13px 20px;letter-spacing:.15em;font-size:.65rem}
 .hero-links{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px;font-size:.8rem;color:var(--soft)}.hero-links a{border-bottom:1px solid var(--stone)}
 .editorial-plate{margin:0;background:#eee8df;border:1px solid #e6ded0;padding:clamp(14px,2vw,23px);align-self:stretch;display:flex;flex-direction:column;justify-content:center}
-.editorial-paper{position:relative;aspect-ratio:1.18;background:radial-gradient(ellipse at top left,#f9f6ef,#e8ded1);isolation:isolate;overflow:hidden}
+.editorial-paper{position:relative;aspect-ratio:1.18;background:linear-gradient(145deg,#D8BBB6,#C8A5A1);background:linear-gradient(145deg,color-mix(in srgb,var(--collection-band,#C8A5A1) 75%,#F8F6F2),var(--collection-band,#C8A5A1));isolation:isolate;overflow:hidden}
 .hero .editorial-paper img{position:absolute;margin:0;height:auto;max-width:unset;box-shadow:0 12px 28px #493e3029;object-fit:contain}
 .hero .plate-invitation{width:45%;top:8%;left:10%;transform:rotate(-5deg);z-index:2}
 .hero .plate-menu{width:35%;top:8%;right:9%;transform:rotate(6deg);z-index:1}
@@ -382,6 +383,9 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 
 /* ---- collections grid, built from the one data file ---- */
 const grid = document.getElementById('grid');
+// Use each collection's actual masthead colour, without recolouring the artwork.
+const heroTheme=COLLECTIONS.find(c=>c.id==='EnglishRose');
+if(heroTheme)document.querySelector('.editorial-paper')?.style.setProperty('--collection-band',heroTheme.band);
 const readyCount=COLLECTIONS.filter(c=>collectionBuyable(c.id)).length;
 const readyWord=readyCount===9?'nine':readyCount===5?'five':String(readyCount);
 document.getElementById('ready-count').textContent=readyWord;
@@ -389,7 +393,7 @@ document.getElementById('ready-copy').textContent=readyWord.replace(/^./,x=>x.to
 grid.innerHTML = foundingOrder(COLLECTIONS).map(c => {
   const live = collectionBuyable(c.id);
   const inner = `
-    <div class="art"><img src="assets/${c.id}.webp?v=${ASSET_V}" alt="${c.name} collection" loading="lazy"></div>
+    <div class="art" style="--collection-band:${c.band}"><img src="assets/${c.id}.webp?v=${ASSET_V}" alt="${c.name} collection" loading="lazy"></div>
     <div class="body">
       <h3 class="serif">${c.name}</h3>
       <p>${c.line}</p>

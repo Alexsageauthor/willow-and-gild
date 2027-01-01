@@ -238,7 +238,7 @@ const views = VIEWS.map(([suf, label]) => `
    actually filled in: a dead buy button costs more trust than a missing one. */
 const buttons = [
   completeCollectionUrl(c.id) ? `<a class="btn solid" href="${completeCollectionUrl(c.id)}" data-buy>Buy direct</a>` : '',
-  etsyCollectionUrl(c.id) ? `<a class="btn" href="${etsyCollectionUrl(c.id)}" data-buy>Buy on Etsy</a>` : '',
+  etsyCollectionUrl(c.id) ? `<a class="btn${completeCollectionUrl(c.id) ? '' : ' solid'}" href="${etsyCollectionUrl(c.id)}" data-buy>Buy on Etsy</a>` : '',
 ].filter(Boolean).join('');
 
 const seatingFeature = c.id === 'EnglishRose' ? `<section class="wrap"><div class="head"><p class="eyebrow">Plan it together</p><h2 class="serif">A little room to play</h2><div class="rule"></div></div><div class="story-grid portraits seating-feature"><figure><img src="assets/WG_EnglishRose_02-seating-planning_36ccb1a431.webp" width="1122" height="1402" loading="lazy" alt="Styled illustration of movable paper tables and guest name chips"><figcaption><h3>Make the room yours</h3><p>Arrange printable table and guest cutouts until the room feels right. When using different paper sizes, keep all pieces at the same print scale.</p></figcaption></figure><figure><div class="seating-copy"><p class="eyebrow">Plan with confidence</p><h3 class="serif" style="font-size:clamp(1.5rem,3vw,2.4rem)">From floor plan to place card.</h3><p>Try the interactive seating planner, or print the cutout designs included in the complete collection. Check your printer scaling and venue dimensions first.</p><p><a href="seating-planner.html">Open the interactive seating planner →</a></p><p><a href="bundle.html?b=V_The_Reception&amp;c=EnglishRose">Explore reception stationery →</a></p></div></figure></div><p class="story-note">AI-assisted styled scene; printable templates only. Exact cutout sizes are in the actual product files.</p></section>` : '';
@@ -262,7 +262,7 @@ const products = live ? `
       <p class="eyebrow">The Complete Collection</p>
       <h2 class="serif" style="margin:12px 0 6px">${c.name}</h2>
       <p style="color:var(--soft);max-width:46ch;margin:0 auto 8px">
-        Five ZIP downloads. Follow the instructions in your Gumroad receipt or Etsy order to access your private buyer downloads. Enter your names and wedding date once in Wedding Details Studio, then personalise editable PDFs in free desktop Adobe Acrobat Reader. Choose print, digital or both.
+        Five ZIP downloads. Follow the instructions in your ${completeCollectionUrl(c.id) ? "Gumroad receipt or Etsy order" : "Etsy order"} to access your private buyer downloads. Enter your names and wedding date once in Wedding Details Studio, then personalise editable PDFs in free desktop Adobe Acrobat Reader. Choose print, digital or both.
       </p>
       <p style="color:var(--soft);max-width:46ch;margin:0 auto 26px">
         The complete suite is NZ$119 before any applicable local tax and includes standard signage. Individual chapters are previews for now. The enhanced premium A1/A2 signage collection is a separate product${premiumCollectionUrl(c.id) ? " and available for this theme." : "; this theme is still being prepared."}

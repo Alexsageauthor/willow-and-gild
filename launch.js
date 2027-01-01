@@ -22,7 +22,11 @@ const WG_LAUNCH = Object.freeze({
     Kyoto: "https://www.etsy.com/nz/listing/4652922823/kyoto-complete-wedding-stationery-bundle",
     MidCentury: "https://www.etsy.com/nz/listing/4652917258/mid-century-complete-wedding-stationery",
     OliveGold: "https://www.etsy.com/nz/listing/4652917538/olive-gold-complete-wedding-stationery",
-    BlueWillow: "https://www.etsy.com/nz/listing/4652923675/blue-willow-complete-wedding-stationery"
+    BlueWillow: "https://www.etsy.com/nz/listing/4652923675/blue-willow-complete-wedding-stationery",
+    Conservatory: "https://www.etsy.com/nz/listing/4653047043/conservatory-complete-wedding-stationery",
+    ArtDeco: "https://www.etsy.com/nz/listing/4653041620/art-deco-complete-wedding-stationery",
+    Winter: "https://www.etsy.com/nz/listing/4653048803/winter-complete-wedding-stationery",
+    Woodlands: "https://www.etsy.com/nz/listing/4653043060/woodlands-complete-wedding-stationery"
   }),
   premiumReadyIds: Object.freeze(['EnglishRose','Kyoto','MidCentury','OliveGold','BlueWillow']),
   premiumSignsUrl: 'https://willowandgild.gumroad.com/l/tllttb',
@@ -46,9 +50,10 @@ function completeCollectionUrl(id) {
  const option=WG_LAUNCH.completeVariants[id];
  return WG_LAUNCH.completeReadyIds.includes(id) && validOption(option) ? WG_LAUNCH.completeUrl+'?option='+option : null;
 }
-function collectionBuyable(id){return !!completeCollectionUrl(id);}
+function collectionBuyable(id){return !!(completeCollectionUrl(id)||etsyCollectionUrl(id));}
 function bundleBuyable(id,bundleId){return bundleId==='VI_The_Complete_Collection' && collectionBuyable(id);}
-function etsyCollectionUrl(id){return collectionBuyable(id) ? WG_LAUNCH.etsyListings[id] || null : null;}
+// Etsy readiness is independently verified; it cannot unlock Gumroad.
+function etsyCollectionUrl(id){return WG_LAUNCH.etsyListings[id] || null;}
 function premiumCollectionUrl(id) {
  const option=WG_LAUNCH.premiumVariants[id];
  return WG_LAUNCH.premiumReadyIds.includes(id) && validOption(option) ? WG_LAUNCH.premiumSignsUrl+'?option='+option : null;

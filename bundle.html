@@ -233,7 +233,7 @@ const rows = (typeof CONTENTS_BY_COLLECTION !== 'undefined'
 
 const buttons = [
   buyDirect ? `<a class="btn solid" href="${buyDirect}" data-buy>Buy direct</a>` : '',
-  b.id === "VI_The_Complete_Collection" && etsyCollectionUrl(c.id) ? `<a class="btn" href="${etsyCollectionUrl(c.id)}" data-buy>Buy on Etsy</a>` : '',
+  b.id === "VI_The_Complete_Collection" && etsyCollectionUrl(c.id) ? `<a class="btn${completeCollectionUrl(c.id) ? '' : ' solid'}" href="${etsyCollectionUrl(c.id)}" data-buy>Buy on Etsy</a>` : '',
 ].filter(Boolean).join('');
 
 /* The gallery uses the collection's own three views plus the bundle shot, so a

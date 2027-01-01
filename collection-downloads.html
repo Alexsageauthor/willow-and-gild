@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Your Collection — Willow &amp; Gild</title>
+<style>
+:root{--paper:#f8f6f2;--ink:#302f2a;--gold:#a8865b;--muted:#6b6659}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}main{max-width:650px;margin:auto;padding:48px 20px}header{text-align:center}.brand{letter-spacing:.22em;font-size:12px}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.2}h1{font-size:38px;margin:16px 0}.card{background:white;border:1px solid #d9cdbb;padding:28px;margin-top:24px;border-radius:4px}label{display:block;font-size:12px;letter-spacing:.12em}input,button{font:inherit;border-radius:3px}input{margin-top:8px;padding:13px;width:100%;border:1px solid #ada395;letter-spacing:.03em}button{cursor:pointer;color:white;background:#302f2a;border:1px solid #302f2a;padding:12px 18px}button:disabled{opacity:.55;cursor:wait}form button{width:100%;margin-top:12px}#message{min-height:1.6em;color:#893f38}#files{display:grid;gap:9px}#files button{text-align:left;color:var(--ink);background:white;border-color:#c0ad90;display:flex;justify-content:space-between;gap:10px;align-items:center}#files small{white-space:nowrap;color:var(--muted)}.note{font-size:.88rem;color:var(--muted)}.foot{text-align:center;font-size:.8rem;color:var(--muted)}@media(max-width:425px){main{padding-top:28px}.card{padding:20px}h1{font-size:32px}}
+</style></head><body><main><header><div class="brand">WILLOW &amp; GILD</div><h1>Your wedding downloads</h1><p>Every detail, beautifully connected.</p></header>
+<section class="card"><form id="unlock"><label for="code">YOUR PURCHASE DOWNLOAD CODE</label><input id="code" required autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="80" placeholder="Enter the code from your Start Here PDF"><button type="submit" id="go">Reveal my downloads</button></form><p id="message" role="status" aria-live="polite"></p><section id="results" hidden><h2 id="theme"></h2><p id="product-intro"></p><div id="files"></div><p class="note" id="product-instructions"></p></section><p class="note">Your purchase is all you need. There is no additional payment or account to create. For help, <a href="/contact.html">contact Willow &amp; Gild</a> and include your order reference.</p></section><p class="foot">Designed for print, digital or both.</p></main>
+<script>
+const q=id=>document.getElementById(id);
+let requestVersion=0;
+async function api(data){const r=await fetch('/api/etsy-delivery',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const v=await r.json();if(!r.ok)throw Error(v.error||'Please try again.');return v}
+q('unlock').addEventListener('submit',async e=>{
+ e.preventDefault();const version=++requestVersion;
+ q('message').textContent='';q('results').hidden=true;q('go').disabled=true;q('files').replaceChildren();
+ try{
+  const code=q('code').value;const data=await api({code});
+  if(version!==requestVersion)return;
+  const premium=data.product==='premium_signage',complete=data.product==='complete_collection',parts=premium?1:5;
+  if((!premium&&!complete)||typeof data.name!=='string'||!Array.isArray(data.files)||data.files.length!==parts||
+     data.files.some((f,i)=>f.part!==i+1||typeof f.filename!=='string'||!Number.isInteger(f.size)||f.size<=0))throw Error('Download information is unavailable. Please contact Willow & Gild.');
+  q('theme').textContent=data.name+(premium?' — Premium A1 / A2 Signage':' — Complete Collection');
+  q('product-intro').textContent=premium?'Download your single premium-signage ZIP.':'Download all five parts, one at a time.';
+  q('product-instructions').textContent=premium?
+   'On your computer, extract the ZIP and open START_HERE_Premium_Signs.txt. Choose your A1 or A2 PDF and print at actual size. These are digital signage files only; no printed signs or Complete Collection are included.':
+   'On your computer, extract parts 1–4 together into one folder, and extract part 5 into its own Standard Signage folder. Open the Start Here guide in part 1 first. Premium A1/A2 signage is sold separately.';
+  for(const f of data.files){
+   const b=document.createElement('button');b.type='button';const name=document.createElement('span');
+   const label=premium?'Premium A1 / A2 Signage ZIP':'Part '+f.part+(f.part===5?' · Standard signage':' · Complete collection');
+   name.textContent=label;const size=document.createElement('small');size.textContent=Math.round(f.size/1e6)+' MB ↓';b.append(name,size);
+   b.onclick=async()=>{
+    if(version!==requestVersion)return;b.disabled=true;q('message').textContent='Preparing '+label+'…';
+    try{const {url}=await api({code,part:f.part});if(version!==requestVersion)return;
+     if(typeof url!=='string'||!url)throw Error('Please try again.');
+     const link=document.createElement('a');link.href=url;link.download=f.filename;link.referrerPolicy='no-referrer';document.body.append(link);link.click();link.remove();
+     q('message').textContent='Download requested. Check your downloads.'}
+    catch(err){if(version===requestVersion)q('message').textContent=err.message}
+    finally{b.disabled=false}
+   };q('files').append(b)
+  }
+  q('results').hidden=false;q('message').textContent='';
+ }catch(err){if(version===requestVersion)q('message').textContent=err.message||'Please try again.'}
+ finally{if(version===requestVersion)q('go').disabled=false}
+});
+const fragment=new URLSearchParams(location.hash.slice(1));
+const receiptCode=fragment.get('code');
+if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+if(receiptCode&&/^[a-fA-F0-9]{32}$/.test(receiptCode)){q('code').value=receiptCode;q('unlock').requestSubmit();}
+</script></body></html>

@@ -58,16 +58,18 @@ header{position:sticky;top:0;z-index:50;background:rgba(248,246,242,.92);
 .back{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);
       white-space:nowrap;flex:none}
 .back:hover{color:var(--gold)}
-.hero{text-align:center;padding:clamp(56px,8vw,110px) 0 clamp(36px,5vw,66px)}
-.hero img{width:min(360px,62vw);margin:0 auto clamp(20px,3vw,36px)}
+.hero-art{width:100%;display:flex;align-items:center;justify-content:center;padding:clamp(28px,5vw,64px) 20px;background:var(--collection-band);background:linear-gradient(145deg,color-mix(in srgb,var(--collection-band) 84%,#F8F6F2),var(--collection-band))}
+.hero-art img{display:block;width:min(360px,62vw);height:auto;margin:0;max-width:100%}
+.hero{text-align:center;padding:clamp(34px,5vw,58px) 24px clamp(36px,5vw,66px)}
 .lede{font-size:1.06rem;color:var(--soft);max-width:56ch;margin:22px auto 0}
-.palette{display:flex;gap:16px;justify-content:center;align-items:center;margin-top:30px}
+.palette{display:flex;gap:22px;justify-content:center;align-items:center;margin-top:30px}
 /* AN <img> IN A FLEX ROW STRETCHES. The rule this replaced carried the
    width and height; dropping it left the dots to be sized by the flex
    container, which pulled three circles into three page-wide ellipses.
    flex:0 0 auto stops the growing, the explicit box stops the guessing,
    and max-width:none stops a global img rule shrinking them. */
-.palette .dot{display:block;flex:0 0 auto;width:44px;height:44px;border-radius:50%;max-width:none}
+.palette .dot{display:block;flex:0 0 auto;width:56px;height:56px;border-radius:50%;max-width:none;margin:0}
+@media(max-width:520px){.palette{gap:20px}.palette .dot{width:44px;height:44px}}
 /* ONE RULE, NOT TWO. A second  lower in the sheet was left
    behind when the border became a ring, and a duplicate selector is how a
    spacing change gets made twice and lands once. Gap is set above. */
@@ -150,8 +152,10 @@ footer{border-top:1px solid var(--stone);padding:56px 0 40px;text-align:center;c
 </header>
 
 <main id="main">
-  <div class="hero wrap">
+  <div class="hero-art" style="--collection-band:#948B80">
     <img src="assets/Nordic.webp?v=20260906" alt="Nordic coordinating wedding stationery collection illustration">
+  </div>
+  <div class="hero wrap">
     <p class="eyebrow">16 / The Collection</p>
     <div class="rule"></div>
     <h1 class="serif">Nordic</h1>
@@ -199,7 +203,7 @@ footer{border-top:1px solid var(--stone);padding:56px 0 40px;text-align:center;c
   
   
 
-  <section class="wrap"><div class="head"><p class="eyebrow">Moments in the story</p><h2 class="serif">Your wedding, beautifully yours</h2><div class="rule"></div></div><div class="editorial-feature-grid"><figure><a href="wedding-stationery-nordic-ceremony.html"><img src="assets/WG_Nordic_Ceremony_ScaleChecked_e07abe4fca.webp" alt="Nordic A5 order of service in a styled wedding ceremony setting" width="1122" height="1402" loading="lazy" decoding="async"></a><figcaption><h3 class="serif">A ceremony in quiet light</h3><p>A styled preview of the matching A5 (148 × 210 mm) ceremony programme.</p><a href="wedding-stationery-nordic-ceremony.html">Explore the chapter</a></figcaption></figure></div><p class="story-note">AI-assisted styled inspiration based on our stationery. Digital templates only; props and decor are not included. See product previews for exact artwork and sizes.</p></section>
+  <section class="wrap"><div class="head"><p class="eyebrow">Moments in the story</p><h2 class="serif">Your wedding, beautifully yours</h2><div class="rule"></div></div><div class="editorial-feature-grid"><figure><a href="wedding-stationery-nordic-ceremony.html"><img src="assets/WG_Nordic_Ceremony_ScaleChecked_e07abe4fca.webp" alt="Nordic A5 order of service in a styled wedding ceremony setting" width="1122" height="1402" loading="lazy" decoding="async"></a><figcaption><h3 class="serif">A ceremony in quiet light</h3><p>A styled preview of the matching A5 (148 × 210 mm) ceremony programme.</p><a href="wedding-stationery-nordic-ceremony.html">Explore the chapter</a></figcaption></figure><figure><a href="wedding-stationery-nordic-reception.html"><img src="assets/WG_Nordic_Reception_ScaleChecked_6371b0317c.webp" alt="Actual Nordic A5 menu, 5 by 4 inch table-number card and matching 3.5 by 2 inch place-card face in a realistically proportioned styled wedding reception" width="1122" height="1402" loading="lazy" decoding="async"></a><figcaption><h3 class="serif">An intimate Nordic reception</h3><p>See the coordinating table details together: an A5 menu, 5 × 4 inch table-number card and personalised 3.5 × 2 inch place-card face. Digital designs shown in an AI-assisted styled scene.</p><a href="wedding-stationery-nordic-reception.html">Explore the chapter</a></figcaption></figure><figure><a href="wedding-stationery-nordic-thank-you.html"><img src="assets/WG_Nordic_Thanks_ScaleChecked_5ba885cc7a.webp" alt="Actual Nordic 4 × 6 inch thank-you card in a styled Nordic lakeside setting" width="1122" height="1402" loading="lazy" decoding="async"></a><figcaption><h3 class="serif">A quiet Nordic thank you</h3><p>A styled preview of the coordinating 4 × 6 inch (101.6 × 152.4 mm) thank-you card.</p><a href="wedding-stationery-nordic-thank-you.html">Explore the chapter</a></figcaption></figure></div><p class="story-note">AI-assisted styled inspiration based on our stationery. Digital templates only; props and decor are not included. See product previews for exact artwork and sizes.</p></section>
   
 
   <section class="wrap">
@@ -400,6 +404,8 @@ const products = live ? `
     <div class="buybox">
       <p class="eyebrow">The Complete Collection</p>
       <h2 class="serif" style="margin:12px 0 6px">${c.name}</h2>
+      <p class="serif" style="font-size:clamp(1.34rem,3vw,1.7rem);color:var(--ink);margin:10px auto 8px;line-height:1.2">One collection. Seven chapters.</p>
+      <p style="color:var(--soft);max-width:50ch;margin:0 auto 20px">Personalise supported shared details once, choose coordinated editable print and digital stationery, and use the matching planning and guest-experience tools throughout your wedding.</p>
       <p style="color:var(--soft);max-width:46ch;margin:0 auto 8px">
         Five ZIP downloads. Follow the instructions in your ${completeCollectionUrl(c.id) ? "Gumroad receipt or Etsy order" : "Etsy order"} to access your private buyer downloads. Enter your names and wedding date once in Wedding Details Studio, then personalise editable PDFs in free desktop Adobe Acrobat Reader. Choose print, digital or both.
       </p>
@@ -424,8 +430,10 @@ const products = live ? `
   </section>`;
 
 document.getElementById('main').innerHTML = `
-  <div class="hero wrap">
+  <div class="hero-art" style="--collection-band:${c.band}">
     <img src="assets/${c.id}.webp?v=${V}" alt="${c.name} coordinating wedding stationery collection illustration">
+  </div>
+  <div class="hero wrap">
     <p class="eyebrow">${collectionNumber(c.id)} / The Collection</p>
     <div class="rule"></div>
     <h1 class="serif">${c.name}</h1>

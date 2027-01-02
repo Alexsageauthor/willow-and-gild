@@ -28,7 +28,7 @@ const WG_LAUNCH = Object.freeze({
     Winter: "https://www.etsy.com/nz/listing/4653048803/winter-complete-wedding-stationery",
     Woodlands: "https://www.etsy.com/nz/listing/4653043060/woodlands-complete-wedding-stationery"
   }),
-  premiumReadyIds: Object.freeze(["EnglishRose","Kyoto","MidCentury","OliveGold","BlueWillow","Conservatory","ArtDeco","Winter"]),
+  premiumReadyIds: Object.freeze(["EnglishRose","Kyoto","MidCentury","OliveGold","BlueWillow","Conservatory","ArtDeco","Winter","Woodlands"]),
   premiumSignsUrl: 'https://willowandgild.gumroad.com/l/tllttb',
   premiumPrice: 29,
   premiumVariants: Object.freeze({

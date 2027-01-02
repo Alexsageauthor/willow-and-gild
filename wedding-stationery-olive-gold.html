@@ -152,7 +152,7 @@ footer{border-top:1px solid var(--stone);padding:56px 0 40px;text-align:center;c
 <main id="main">
   <div class="hero wrap">
     <img src="assets/OliveGold.webp?v=20260906" alt="Olive & Gold coordinating wedding stationery collection illustration">
-    <p class="eyebrow">The Collection</p>
+    <p class="eyebrow">04 / The Collection</p>
     <div class="rule"></div>
     <h1 class="serif">Olive & Gold</h1>
     <p class="lede">Silver-backed olive leaves, sun-warmed stone and gold with earth in it.</p>
@@ -436,7 +436,7 @@ const products = live ? `
 document.getElementById('main').innerHTML = `
   <div class="hero wrap">
     <img src="assets/${c.id}.webp?v=${V}" alt="${c.name} coordinating wedding stationery collection illustration">
-    <p class="eyebrow">The Collection</p>
+    <p class="eyebrow">${collectionNumber(c.id)} / The Collection</p>
     <div class="rule"></div>
     <h1 class="serif">${c.name}</h1>
     <p class="lede">${c.story}</p>

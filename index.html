@@ -255,7 +255,7 @@ footer .brand img{height:26px}
       <img class="plate-menu" src="assets/englishrose/menu-b673e23113.webp" alt="Matching illustrated English Rose wedding menu">
       <img class="plate-rsvp" src="assets/englishrose/invite_rsvp-1f108dad07.webp" alt="English Rose matching RSVP card">
     </div>
-    <figcaption><span>01 / THE FOUNDING COLLECTIONS</span><a href="wedding-stationery-english-rose.html">English Rose &nbsp;↗</a></figcaption>
+    <figcaption><span>01 / ENGLISH ROSE</span><a href="wedding-stationery-english-rose.html">English Rose &nbsp;↗</a></figcaption>
   </figure>
 </div>
 
@@ -1025,8 +1025,8 @@ footer .brand img{height:26px}
 </section>
 <section class="wrap" id="premium-signage">
   <div class="head"><p class="eyebrow">The Large Format Signage Collection</p><h2 class="serif">A beautiful welcome. A place for everyone.</h2><div class="rule"></div>
-  <p>Matching Welcome and Find Your Seat signage, with genuine A1 and A2 artwork, editable PDFs and completed seating examples. The premium suite is sold separately from the Complete Collection and available now in nine collections. Explore all 18 themes below, with nine more premium signage styles coming soon.</p></div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;max-width:1000px;margin:0 auto" aria-label="All 18 Willow &amp; Gild wedding styles for premium signage"><a href="large-format-signage.html" style="display:block"><img src="WG_Premium_Signage_Available_Nine_ba1f1885d3.webp" alt="Nine premium signage collections available now: English Rose, Kyoto, Mid-Century, Olive and Gold, Blue Willow, Conservatory, Art Deco, Winter and Woodlands. Actual digital welcome signs and seating charts." width="1500" height="1710" style="display:block;width:100%;height:auto;border:1px solid var(--stone)" loading="lazy"></a><div><img src="WG_Premium_Signage_Coming_Next_Nine_2286714dfc.webp" alt="Nine additional collection styles, preview only: Riviera, Orchard, Vineyard, Gold, Nocturne, Nordic, French Château, Minimal and Classic. Premium signage coming soon." width="1500" height="1430" style="display:block;width:100%;height:auto;border:1px solid var(--stone)" loading="lazy"></div></div>
+  <p>Matching Welcome and Find Your Seat signage, with genuine A1 and A2 artwork, editable PDFs and completed seating examples. The premium suite is sold separately from the Complete Collection with availability and individual designs shown on the signage purchasing page. Explore all 18 coordinated styles below.</p></div>
+  <a href="large-format-signage.html" style="display:block;max-width:1000px;margin:0 auto"><img src="WG_Signage_18_Collections_d47ab838dc.webp" alt="All 18 Willow &amp; Gild collection styles with genuine welcome-sign artwork and seating design examples; selected collections offer the separate premium A1 and A2 signage suite. View availability and designs on the signage page." width="1500" height="3120" style="display:block;width:100%;height:auto;border:1px solid var(--stone)" loading="lazy"></a>
   <div class="buyrow" style="text-align:center;margin-top:24px"><a class="btn" href="large-format-signage.html">Explore large-format signs · NZ$29</a></div>
 </section>
 
@@ -1229,7 +1229,7 @@ grid.innerHTML = foundingOrder(COLLECTIONS).map(c => {
   const inner = `
     <div class="art" style="--collection-band:${c.band}"><img src="assets/${c.id}.webp?v=${ASSET_V}" alt="${c.name} collection" loading="lazy"></div>
     <div class="body">
-      <h3 class="serif">${c.name}</h3>
+      <h3 class="serif">${collectionNumber(c.id)} / ${c.name}</h3>
       <p>${c.line}</p>
       <!-- THREE DOTS, THREE DIFFERENT ANSWERS: ink, band, gold.
            The middle dot moved from gold to band because gold repeats across

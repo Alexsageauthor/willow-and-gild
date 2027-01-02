@@ -287,7 +287,7 @@ const products = live ? `
 document.getElementById('main').innerHTML = `
   <div class="hero wrap">
     <img src="assets/${c.id}.webp?v=${V}" alt="${c.name} coordinating wedding stationery collection illustration">
-    <p class="eyebrow">The Collection</p>
+    <p class="eyebrow">${collectionNumber(c.id)} / The Collection</p>
     <div class="rule"></div>
     <h1 class="serif">${c.name}</h1>
     <p class="lede">${c.story}</p>

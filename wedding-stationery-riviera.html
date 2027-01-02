@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#F8F6F2">
+<title>Riviera — Printable Wedding Stationery — Willow &amp; Gild</title>
+<meta name="description" content="Deep sea blue and painted shutters. The southern coast in high summer — lemon trees, tiled terraces and water you can see the bottom of.">
+<link rel="canonical" href="https://www.willowandgild.com/wedding-stationery-riviera.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Willow &amp; Gild">
+<meta property="og:title" content="Riviera — Printable Wedding Stationery — Willow &amp; Gild">
+<meta property="og:description" content="Deep sea blue and painted shutters. The southern coast in high summer — lemon trees, tiled terraces and water you can see the bottom of.">
+<meta property="og:url" content="https://www.willowandgild.com/wedding-stationery-riviera.html">
+<meta property="og:image" content="https://www.willowandgild.com/assets/Riviera.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Riviera — Printable Wedding Stationery — Willow &amp; Gild">
+<meta name="twitter:description" content="Deep sea blue and painted shutters. The southern coast in high summer — lemon trees, tiled terraces and water you can see the bottom of.">
+<meta name="twitter:image" content="https://www.willowandgild.com/assets/Riviera.webp">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ONE PAGE SERVES EVERY COLLECTION. Fifteen near-identical HTML files would
+   drift the moment one of them was edited; this reads ?c=Kyoto and builds
+   itself from collections.js, so a new collection is a data entry and an
+   image, never a new page to keep in step. */
+html{color-scheme:light only}
+:root{
+  --paper:#F8F6F2;--linen:#F1EDE5;--stone:#E3DDD1;
+  --ink:#33342F;--soft:#6B6659;--gold:#A8865B;--measure:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:'Inter',system-ui,sans-serif;
+     font-weight:300;line-height:1.75;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--measure);margin:0 auto;padding:0 32px}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300}
+h1{font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.08}
+h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+.eyebrow{font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.rule{width:54px;height:1px;background:var(--gold);margin:22px auto}
+header{position:sticky;top:0;z-index:50;background:rgba(248,246,242,.92);
+       backdrop-filter:saturate(150%) blur(8px);border-bottom:1px solid var(--stone)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 20px;
+     max-width:var(--measure);margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:30px;width:auto;max-width:46vw;object-fit:contain}
+@media(max-width:520px){
+  .brand img{height:22px}
+  .back{font-size:.6rem;letter-spacing:.14em}
+  .bar{padding:12px 14px;gap:10px}
+}
+.brand span{display:none}   /* the lockup carries the name itself */
+.back{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);
+      white-space:nowrap;flex:none}
+.back:hover{color:var(--gold)}
+.hero{text-align:center;padding:clamp(56px,8vw,110px) 0 clamp(36px,5vw,66px)}
+.hero img{width:min(360px,62vw);margin:0 auto clamp(20px,3vw,36px)}
+.lede{font-size:1.06rem;color:var(--soft);max-width:56ch;margin:22px auto 0}
+.palette{display:flex;gap:16px;justify-content:center;align-items:center;margin-top:30px}
+/* AN <img> IN A FLEX ROW STRETCHES. The rule this replaced carried the
+   width and height; dropping it left the dots to be sized by the flex
+   container, which pulled three circles into three page-wide ellipses.
+   flex:0 0 auto stops the growing, the explicit box stops the guessing,
+   and max-width:none stops a global img rule shrinking them. */
+.palette .dot{display:block;flex:0 0 auto;width:44px;height:44px;border-radius:50%;max-width:none}
+/* ONE RULE, NOT TWO. A second  lower in the sheet was left
+   behind when the border became a ring, and a duplicate selector is how a
+   spacing change gets made twice and lands once. Gap is set above. */
+section{padding:clamp(64px,8vw,104px) 0}
+section + section{padding-top:clamp(40px,5vw,64px)}
+.head{text-align:center;margin-top:clamp(56px,7vw,96px);margin-bottom:clamp(30px,4vw,52px)}
+/* SPACE ABOVE A HEADING, NOT ONLY BELOW IT. .wrap carries horizontal padding
+   only (0 32px), so a section began exactly where the one above ended and the
+   eyebrow sat hard against the previous card — 'What's Included' under the
+   bundle boxes, 'Also in the house' under the coming-soon panel. Kelly: "so
+   crammed underneath the box, there should be some breathing space there."
+   The gap belongs on the heading because every section starts with one, so it
+   cannot be forgotten the next time a section is added. First .head on the
+   page keeps its own spacing from the hero below. */
+.head:first-child{margin-top:clamp(40px,5vw,64px)}
+.list{display:grid;gap:1px;background:var(--stone);border:1px solid var(--stone)}
+.row{background:var(--paper);padding:26px 28px;display:grid;gap:6px;
+     grid-template-columns:minmax(210px,1fr) 2fr;align-items:baseline}
+.row h3{font-size:1.16rem}
+.row p{font-size:.92rem;color:var(--soft)}
+@media(max-width:700px){.row{grid-template-columns:1fr}}
+.buybox{background:var(--linen);border:1px solid var(--stone);padding:clamp(30px,4vw,54px);text-align:center}
+.btn{display:inline-block;padding:14px 34px;font-size:.72rem;letter-spacing:.22em;
+     text-transform:uppercase;border:1px solid var(--gold);color:var(--ink);transition:.3s}
+.btn:hover{background:var(--gold);color:var(--paper)}
+.btn.solid{background:var(--gold);color:var(--paper)}
+.btn.solid:hover{background:transparent;color:var(--ink)}
+.buyrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.views{display:grid;gap:clamp(18px,2.6vw,34px);
+       grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.view{margin:0;text-align:center}
+.view img{width:100%;transition:transform .6s cubic-bezier(.2,.7,.3,1)}
+.view a{display:block;overflow:hidden}
+.view a:hover img{transform:scale(1.03)}
+.view figcaption{margin-top:14px;margin-bottom:6px;font-size:.66rem;letter-spacing:.24em;
+                 text-transform:uppercase;color:var(--soft)}
+.bundles{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.bcard{border:1px solid var(--stone);padding:22px;transition:border-color .3s,transform .3s;display:block}
+.bcard:hover{border-color:var(--gold);transform:translateY(-2px)}
+.bcard.hero{border-color:var(--gold);background:var(--linen)}
+.bcard b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.16rem;font-weight:300;margin-bottom:5px}
+.bcard span{font-size:.88rem;color:var(--soft)}
+.bcard i{display:block;font-style:normal;font-size:.68rem;letter-spacing:.2em;color:var(--gold);margin-top:12px}
+.more{display:grid;gap:26px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));margin-top:12px}
+.mini{background:transparent;text-align:center;padding-bottom:20px;opacity:.62}
+.mini.live{opacity:1}
+.mini .art{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
+.mini .art img{width:80%}
+.mini h3{font-size:1.05rem;margin-top:16px}
+.mini span{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+footer{border-top:1px solid var(--stone);padding:56px 0 40px;text-align:center;color:var(--soft);font-size:.72rem}
+
+.story-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.6vw,30px)}.story-grid figure{margin:0}.story-grid img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block}.story-grid h3{margin:.8rem 0 .15rem;font-size:1.45rem}.story-grid p{font-size:.88rem;color:var(--soft)}.story-note{margin:1.5rem auto 0;text-align:center;max-width:75ch;font-size:.75rem;color:var(--soft)}@media(max-width:950px){.story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.story-grid{grid-template-columns:1fr;gap:28px}.story-grid figure{max-width:440px;margin:0 auto}}
+
+/* Editorial chapter cards. Photographs are styled illustrations; exact product views remain. */
+.bundles.editorial{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(15px,2.5vw,28px)}
+.bcard.has-photo{padding:0;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.bcard.has-photo .chapter-photo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center;transition:transform .4s ease}
+.bcard.has-photo:hover .chapter-photo{transform:scale(1.015)}
+.bcard.has-photo .chapter-copy{display:block;padding:clamp(13px,2vw,24px);flex:1}
+.bcard.has-photo .chapter-copy b{font-size:clamp(1.25rem,1.7vw,1.65rem);line-height:1.15;letter-spacing:0}
+.bcard.has-photo .chapter-copy span{display:block;line-height:1.55}
+.bcard.has-photo .chapter-copy i{line-height:1.55;letter-spacing:.12em}
+.story-grid.portraits{grid-template-columns:repeat(2,minmax(0,1fr));max-width:920px;margin:auto}.story-grid.portraits img{aspect-ratio:4/5}
+.story-grid.seating-feature{align-items:start}.story-grid.seating-feature .seating-copy{padding:clamp(20px,4vw,48px);border:1px solid var(--stone);display:flex;flex-direction:column;justify-content:center}.story-grid.seating-feature .seating-copy a{overflow-wrap:anywhere}
+@media(max-width:580px){.story-grid.portraits.seating-feature{grid-template-columns:1fr;gap:16px}.story-grid.seating-feature figure{width:100%;max-width:440px;margin:auto}.story-grid.seating-feature .seating-copy{padding:20px}.story-grid.seating-feature p{font-size:.9rem}}
+@media(max-width:850px){.bundles.editorial{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.bundles.editorial{grid-template-columns:1fr;gap:16px}.bcard.has-photo{display:grid;grid-template-columns:42% minmax(0,1fr);align-items:stretch}.bcard.has-photo .chapter-photo{width:100%;height:auto;min-height:0;aspect-ratio:4/5;object-fit:cover;align-self:center}.bcard.has-photo .chapter-copy{padding:16px 13px;align-self:center}.bcard.has-photo .chapter-copy b{font-size:1.18rem}.bcard.has-photo .chapter-copy span{font-size:.79rem}.bcard.has-photo .chapter-copy i{font-size:.62rem;margin-top:8px;letter-spacing:.07em}.story-grid.portraits{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.story-grid.portraits h3{font-size:1.1rem}.story-grid.portraits p{font-size:.76rem}}
+
+.editorial-feature-grid{display:grid;gap:24px;max-width:900px;margin:0 auto}.editorial-feature-grid figure{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;margin:0}.editorial-feature-grid img{width:100%;height:auto;display:block;aspect-ratio:4/5;object-fit:cover}.editorial-feature-grid figcaption{padding:clamp(12px,4vw,40px)}.editorial-feature-grid h3{font-size:clamp(1.6rem,3vw,2.25rem)}.editorial-feature-grid p{color:var(--soft);margin:12px 0}.editorial-feature-grid figcaption a{text-decoration:underline;text-underline-offset:4px}@media(max-width:580px){.editorial-feature-grid figure{grid-template-columns:1fr;gap:12px}.editorial-feature-grid img{max-width:440px;margin:0 auto}.editorial-feature-grid figcaption{padding:6px 12px;text-align:center}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="assets/wordmark.png" alt="Willow &amp; Gild"></a>
+    <a class="back" href="index.html#collections">← All collections</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero wrap">
+    <img src="assets/Riviera.webp?v=20260906" alt="Riviera coordinating wedding stationery collection illustration">
+    <p class="eyebrow">The Collection</p>
+    <div class="rule"></div>
+    <h1 class="serif">Riviera</h1>
+    <p class="lede">The southern coast in high summer — lemon trees, tiled terraces and water you can see the bottom of.</p>
+    <div class="palette"><img class='dot' width='44' height='44' alt='' src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'44'%20height%3D'44'%3E%3Ccircle%20cx%3D'22'%20cy%3D'22'%20r%3D'20.5'%20fill%3D'%23F0C22B'%20stroke%3D'%23A9853F'%20stroke-width%3D'1.5'%2F%3E%3C%2Fsvg%3E"><img class='dot' width='44' height='44' alt='' src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'44'%20height%3D'44'%3E%3Ccircle%20cx%3D'22'%20cy%3D'22'%20r%3D'20.5'%20fill%3D'%231F4E6B'%20stroke%3D'%23A9853F'%20stroke-width%3D'1.5'%2F%3E%3C%2Fsvg%3E"><img class='dot' width='44' height='44' alt='' src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'44'%20height%3D'44'%3E%3Ccircle%20cx%3D'22'%20cy%3D'22'%20r%3D'20.5'%20fill%3D'%23EFE8DA'%20stroke%3D'%23A9853F'%20stroke-width%3D'1.5'%2F%3E%3C%2Fsvg%3E"></div>
+  </div>
+
+  <section class="wrap">
+    <div class="head">
+      <p class="eyebrow">The Collection</p>
+      <h2 class="serif">Four views of one world</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="views">
+  <figure class="view">
+    <a href="index.html#collections" aria-label="Riviera — The Signature, see all collections">
+      <img src="assets/Riviera_hero.webp?v=20260906" alt="Riviera — The Signature" loading="lazy"
+           onerror="this.closest('figure').remove()">
+    </a>
+    <figcaption>The Signature</figcaption>
+  </figure>
+  <figure class="view">
+    <a href="index.html#collections" aria-label="Riviera — The Table, see all collections">
+      <img src="assets/Riviera.webp?v=20260906" alt="Riviera — The Table" loading="lazy"
+           onerror="this.closest('figure').remove()">
+    </a>
+    <figcaption>The Table</figcaption>
+  </figure>
+  <figure class="view">
+    <a href="index.html#collections" aria-label="Riviera — The Room, see all collections">
+      <img src="assets/Riviera_chair.webp?v=20260906" alt="Riviera — The Room" loading="lazy"
+           onerror="this.closest('figure').remove()">
+    </a>
+    <figcaption>The Room</figcaption>
+  </figure>
+  <figure class="view">
+    <a href="index.html#collections" aria-label="Riviera — The Cake, see all collections">
+      <img src="assets/Riviera_cake.webp?v=20260906" alt="Riviera — The Cake" loading="lazy"
+           onerror="this.closest('figure').remove()">
+    </a>
+    <figcaption>The Cake</figcaption>
+  </figure></div>
+  </section>
+  
+  
+  
+
+  <section class="wrap">
+    <div class="head">
+      <p class="eyebrow">Explore the Collection and Chapters</p>
+      <h2 class="serif">Eight ways in</h2>
+      <div class="rule"></div>
+      <p style="color:var(--soft);max-width:52ch;margin:14px auto 0">
+        The Complete Collection is shown as a preview until its release checks are complete. Individual chapters are previews and will be released separately after their own delivery checks.
+      </p>
+    </div>
+    <div class="bundles">
+  <a class="bcard hero" href="wedding-stationery-riviera-complete.html">
+    <div class="chapter-copy"><b>The Complete Collection</b><span>Every chapter, in one coordinated suite.</span><i>NZ$119 &middot; Preview</i></div>
+  </a>
+  <a class="bcard" href="wedding-stationery-riviera-announcement.html">
+    <div class="chapter-copy"><b>The Announcement</b><span>Tell everyone.</span><i>NZ$15 &middot; 26 pages &middot; Chapter preview</i></div>
+  </a>
+  <a class="bcard" href="wedding-stationery-riviera-digital-invitations.html">
+    <div class="chapter-copy"><b>Your Wedding, Online</b><span>No printer required.</span><i>NZ$25 &middot; 28 pages &middot; Chapter preview</i></div>
+  </a>
+  <a class="bcard" href="wedding-stationery-riviera-planning.html">
+    <div class="chapter-copy"><b>The Planning</b><span>Everything in one place, before it gets away from you.</span><i>NZ$35 &middot; 218 pages &middot; Chapter preview</i></div>
+  </a>
+  <a class="bcard" href="wedding-stationery-riviera-invitations.html">
+    <div class="chapter-copy"><b>The Invitation</b><span>The first thing anyone sees.</span><i>NZ$39 &middot; 56 pages &middot; Chapter preview</i></div>
+  </a>
+  <a class="bcard" href="wedding-stationery-riviera-ceremony.html">
+    <div class="chapter-copy"><b>The Ceremony</b><span>The part everyone is quiet for.</span><i>NZ$29 &middot; 56 pages &middot; Chapter preview</i></div>
+  </a>
+  <a class="bcard" href="wedding-stationery-riviera-reception.html">
+    <div class="chapter-copy"><b>The Reception</b><span>The room, and everything on the tables.</span><i>NZ$49 &middot; 921 pages &middot; Chapter preview</i></div>
+  </a>
+  <a class="bcard" href="wedding-stationery-riviera-thank-you.html">
+    <div class="chapter-copy"><b>With Thanks</b><span>The last thing, and the one people keep.</span><i>NZ$25 &middot; 41 pages &middot; Chapter preview</i></div>
+  </a></div>
+  </section>
+  
+  <section class="wrap">
+    <div class="buybox">
+      <p class="eyebrow">In the studio</p>
+      <h2 class="serif" style="margin:12px 0 10px">Not quite ready</h2>
+      <p style="color:var(--soft);max-width:48ch;margin:0 auto 26px">
+        Riviera is drawn and built, and it goes on sale once it has been
+        through the same checks as every collection before it. Nothing here is
+        sold before it is finished.
+      </p>
+      <a class="btn" href="index.html#collections">See what's available now</a>
+    </div>
+  </section>
+  <section class="wrap">
+    <div class="head"><p class="eyebrow">Also in the house</p><div class="rule"></div></div>
+    <div class="more">
+      
+        <a class="mini live" href="wedding-stationery-kyoto.html">
+          <div class="art"><img src="assets/Kyoto.webp?v=20260906" alt="Kyoto" loading="lazy"></div>
+          <h3 class="serif">Kyoto</h3>
+          <span>Available</span>
+        </a>
+        <a class="mini live" href="wedding-stationery-english-rose.html">
+          <div class="art"><img src="assets/EnglishRose.webp?v=20260906" alt="English Rose" loading="lazy"></div>
+          <h3 class="serif">English Rose</h3>
+          <span>Available</span>
+        </a>
+        <a class="mini live" href="wedding-stationery-mid-century.html">
+          <div class="art"><img src="assets/MidCentury.webp?v=20260906" alt="Mid-Century" loading="lazy"></div>
+          <h3 class="serif">Mid-Century</h3>
+          <span>Available</span>
+        </a>
+        <a class="mini live" href="wedding-stationery-woodlands.html">
+          <div class="art"><img src="assets/Woodlands.webp?v=20260906" alt="Woodlands" loading="lazy"></div>
+          <h3 class="serif">Woodlands</h3>
+          <span>Available</span>
+        </a>
+    </div>
+  </section></main>
+
+<footer>© <span id="yr"></span> Willow &amp; Gild — printable stationery, instant download.</footer>
+
+<script src="site.js"></script>
+<script src="collections.js"></script>
+<script src="launch.js"></script>
+<script src="editorial.js"></script>
+<script src="bundles.js"></script>
+<script>
+/* CACHE-BUST THE STABLE-NAMED VIEWS.
+   The four gallery views are Woodlands_hero.webp and friends — FIXED names, not
+   content hashes. Re-cut art writes new bytes under the same URL, so the browser
+   and the CDN both keep serving what they already hold and an upload changes
+   nothing on screen. Woodlands showed the old stump for hours after the birds
+   were live in the repo. The per-product tiles never have this problem because
+   their name IS their content.
+   V is bumped whenever the views are re-cut. It is the only thing that makes a
+   stable-named asset re-fetch. */
+// THE FOUR GALLERY VIEWS ARE THE ONLY ASSETS ON THIS SITE THAT ARE NOT
+// CONTENT-HASHED: assets/<Lane>.webp, _hero, _chair, _cake are FIXED names
+// served under max-age=31536000, immutable. This stamp is the ONLY thing that
+// makes a browser refetch them. It sat at 20260828 through a full Woodlands
+// rebuild, so the site kept serving the OLD hero for a year-long cache.
+//     BUMP THIS ON EVERY LANE REBUILD until those four are hashed like the
+//     rest, at which point this constant stops mattering and can go.
+const V = ASSET_V;   // collections.js — the single token
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+const id = new URLSearchParams(location.search).get('c') || "Riviera";
+/* FIFTEEN COLLECTIONS SHARED ONE TITLE. This page serves them all off ?c=, so
+   in a search result every lane was the same blue link reading "Collection —
+   Willow & Gild". The card image is the lane's own tile. */
+(function () {
+  const c0 = COLLECTIONS.find(x => x.id === id);
+  if (!c0) return;
+  applyHead({
+    title: `${c0.name} — Printable Wedding Stationery — ${SITE.NAME}`,
+    description: `${c0.line} ${c0.story}`.slice(0, 300),
+    image: `/assets/${c0.id}.webp`,
+    path: `/collection.html?c=${c0.id}`,
+  });
+})();
+const c  = COLLECTIONS.find(x => x.id === id) || COLLECTIONS[0];
+// applyHead sets the complete descriptive document title.
+
+const live = collectionBuyable(c.id);
+
+/* Every bundle is reachable from every collection page, carrying the
+   collection through in the query string so the bundle shows in ITS colours. */
+const chapterPhotos = {"EnglishRose":{"I_The_Announcement":{"src":"assets/WG_EnglishRose_Announcement_Venue_Exact_784127eeaf.webp","alt":"Actual English Rose five by seven inch save-the-date displayed on a mantel with blush roses","w":1122,"h":1402},"Ia_Your_Wedding_Online":{"src":"assets/WG_EnglishRose_Online_Venue_Exact_fa72fabe5c.webp","alt":"Actual English Rose invitation PDF displayed on a supported tablet in a rose garden lounge","w":1122,"h":1402},"II_The_Planning":{"src":"assets/WG_EnglishRose_Planning_Exact_843156e660.webp","alt":"English Rose A4 budget planner and wedding vendor service brief","w":1122,"h":1402},"III_The_Invitation":{"src":"assets/WG_EnglishRose_Invitation_Exact_724d60d5e6.webp","alt":"English Rose actual 5 by 7 invitation and 3.5 by 5 reply card on stone","w":1122,"h":1402},"IV_The_Ceremony":{"src":"assets/WG_EnglishRose_Ceremony_Venue_Exact_ab76b81da9.webp","alt":"Actual English Rose A5 Order of Service in a wicker basket at a rose garden ceremony aisle","w":1122,"h":1402},"V_The_Reception":{"src":"assets/WG_EnglishRose_Reception_V10_Exact_6db8a285f4.webp","alt":"English garden reception with actual A5 menu, centred place card and matching 5×4 inch table number","w":1122,"h":1402},"VI_With_Thanks":{"src":"assets/WG_EnglishRose_Thanks_Exact_06af175349.webp","alt":"English Rose A6 thank-you card beside tea and a pen","w":1122,"h":1402},"premium":{"src":"assets/WG_EnglishRose_Signage_Exact_0d1b15be80.webp","alt":"English Rose actual A2 welcome sign on an easel in a rose garden, 42 by 59.4 cm","w":1122,"h":1402},"VI_The_Complete_Collection":{"src":"assets/WG_EnglishRose_Complete_Exact_59b44eddaa.webp","alt":"English Rose A4 wedding planner and coordinated invitation and reply card","w":1122,"h":1402}}};
+const chapterPhoto = key => chapterPhotos[c.id]?.[key];
+const photoMarkup = key => { const p=chapterPhoto(key); return p ? `<img class="chapter-photo" src="${p.src}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async" alt="${p.alt}">` : ''; };
+const hasEditorial = !!chapterPhotos[c.id];
+const bundleCards = (typeof BUNDLES === 'undefined' ? [] : BUNDLES).map(x => `
+  <a class="bcard${x.hero ? ' hero' : ''}${chapterPhoto(x.id) ? ' has-photo' : ''}" href="${wgSeoLink('bundle.html',c.id,x.id)}">
+    ${photoMarkup(x.id)}<div class="chapter-copy"><b>${x.name}</b><span>${x.line}</span><i>NZ$${x.price}${x.pages && !x.hero ? ' &middot; ' + x.pages + ' pages' : ''}${!x.hero ? ' &middot; Chapter preview' : live ? ' &middot; Available' : ' &middot; Preview'}</i></div>
+  </a>`).join('');
+const premiumCard = `<a class="bcard hero${chapterPhoto('premium')?' has-photo':''}" href="${wgSeoLink('large-format-signage.html',c.id)}">${photoMarkup('premium')}<div class="chapter-copy"><b>The Large Format Signage Collection</b><span>Matching Welcome and Find Your Seat · 22 PDFs · A1 59.4 × 84.1 cm · A2 42 × 59.4 cm</span><i>NZ$29 · ${premiumCollectionUrl(c.id) ? "Available separately" : "Preview"}</i></div></a>`;
+
+/* FOUR VIEWS, AND ONLY THE ONES THAT EXIST.
+   The plate is the table, the chair is the room, the hero is the drawing the
+   lane is built from, and the cake is the day itself. A view is drawn if its
+   file is there and skipped silently if not - a gallery with a broken image in
+   it is worse than a gallery of three.
+
+   'THE DRAWING' WAS RENAMED TO 'THE SIGNATURE'. It distinguished nothing: the
+   plate, the chair and the cake are every bit as drawn as the hero is, and
+   since the heroes were restaged the first view is a massed watercolour rather
+   than a line drawing — the word described it least accurately of the four.
+   What it IS is the image that identifies the collection: the one on the tile,
+   the invitation and the planner cover.
+
+   THE CAKE GOES LAST ON PURPOSE. The first three run signature -> detail ->
+   space,
+   which is a sequence, not a list; the cake is the thing all of it is FOR, so
+   it closes rather than opens. It is also the most arresting of the four, and
+   an arresting image at the top makes the three after it look like footnotes.
+   The order of the first three is unchanged - it was a design decision. */
+const VIEWS = [
+  ['_hero',  'The Signature'],
+  ['',       'The Table'],
+  ['_chair', 'The Room'],
+  ['_cake',  'The Cake'],
+];
+const views = VIEWS.map(([suf, label]) => `
+  <figure class="view">
+    <a href="index.html#collections" aria-label="${c.name} — ${label}, see all collections">
+      <img src="assets/${c.id}${suf}.webp?v=${V}" alt="${c.name} — ${label}" loading="lazy"
+           onerror="this.closest('figure').remove()">
+    </a>
+    <figcaption>${label}</figcaption>
+  </figure>`).join('');
+
+/* TWO SHOPFRONTS, AND ONLY THE ONES THAT EXIST.
+   Gumroad is the direct channel and takes the smaller cut, so it leads. Etsy
+   is where the search traffic is, so it stays - a customer who trusts Etsy
+   should not have to leave to buy. A button is only drawn if its link is
+   actually filled in: a dead buy button costs more trust than a missing one. */
+const buttons = [
+  completeCollectionUrl(c.id) ? `<a class="btn solid" href="${completeCollectionUrl(c.id)}" data-buy>Buy direct</a>` : '',
+  etsyCollectionUrl(c.id) ? `<a class="btn${completeCollectionUrl(c.id) ? '' : ' solid'}" href="${etsyCollectionUrl(c.id)}" data-buy>Buy on Etsy</a>` : '',
+].filter(Boolean).join('');
+
+const seatingFeature = c.id === 'EnglishRose' ? `<section class="wrap"><div class="head"><p class="eyebrow">Plan it together</p><h2 class="serif">A little room to play</h2><div class="rule"></div></div><div class="story-grid portraits seating-feature"><figure><div class="seating-copy"><p class="eyebrow">Make the room yours</p><h3 class="serif" style="font-size:clamp(1.5rem,3vw,2.4rem)">Arrange, move and imagine.</h3><p>Arrange printable table and guest cutouts until the room feels right. When using different paper sizes, keep all pieces at the same print scale.</p></div></figure><figure><div class="seating-copy"><p class="eyebrow">Plan with confidence</p><h3 class="serif" style="font-size:clamp(1.5rem,3vw,2.4rem)">From floor plan to place card.</h3><p>Try the interactive seating planner, or print the cutout designs included in the complete collection. Check your printer scaling and venue dimensions first.</p><p><a href="seating-planner.html">Open the interactive seating planner →</a></p><p><a href="wedding-stationery-english-rose-reception.html">Explore reception stationery →</a></p></div></figure></div><p class="story-note">Printable templates only. Exact cutout sizes are in the actual product files.</p></section>` : '';
+const story = ""; // Hold foreground people and hands; native previews remain.
+const editorialItems=BUNDLES.flatMap(ch=>editorialMoments(c.id,ch.id).map(p=>[ch.id,p]));
+const extraEditorial=editorialItems.length ? `<section class="wrap"><div class="head"><p class="eyebrow">Moments in the story</p><h2 class="serif">Your wedding, beautifully yours</h2><div class="rule"></div></div><div class="editorial-feature-grid">${editorialItems.map(([key,p])=>`<figure><a href="${wgSeoLink('bundle.html',c.id,key)}"><img src="${p.src}" alt="${p.alt}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"></a><figcaption><h3 class="serif">${p.label}</h3><p>${p.copy}</p><a href="${wgSeoLink('bundle.html',c.id,key)}">Explore the chapter</a></figcaption></figure>`).join('')}</div><p class="story-note">AI-assisted styled inspiration based on our stationery. Digital templates only; props and decor are not included. See product previews for exact artwork and sizes.</p></section>` : '';
+const products = live ? `
+  <section class="wrap">
+    <div class="head">
+      <p class="eyebrow">What's Included</p>
+      <h2 class="serif">Every piece, designed together</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="list">
+      ${KYOTO_PRODUCTS.map(([t,d]) => `<div class="row"><h3 class="serif">${t}</h3><p>${d}</p></div>`).join('')}
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="buybox">
+      <p class="eyebrow">The Complete Collection</p>
+      <h2 class="serif" style="margin:12px 0 6px">${c.name}</h2>
+      <p style="color:var(--soft);max-width:46ch;margin:0 auto 8px">
+        Five ZIP downloads. Follow the instructions in your ${completeCollectionUrl(c.id) ? "Gumroad receipt or Etsy order" : "Etsy order"} to access your private buyer downloads. Enter your names and wedding date once in Wedding Details Studio, then personalise editable PDFs in free desktop Adobe Acrobat Reader. Choose print, digital or both.
+      </p>
+      <p style="color:var(--soft);max-width:46ch;margin:0 auto 26px">
+        The complete suite is NZ$119 before any applicable local tax and includes standard signage. Individual chapters are previews for now. The enhanced premium A1/A2 signage collection is a separate product${premiumCollectionUrl(c.id) ? " and available for this theme." : "; this theme is still being prepared."}
+      </p>
+      <div class="buyrow">${buttons}</div>
+      ${(!buttons) ? '<p style="color:var(--soft);font-size:.85rem;margin-top:18px">Listings going live shortly.</p>' : ''}
+    </div>
+  </section>` : `
+  <section class="wrap">
+    <div class="buybox">
+      <p class="eyebrow">In the studio</p>
+      <h2 class="serif" style="margin:12px 0 10px">Not quite ready</h2>
+      <p style="color:var(--soft);max-width:48ch;margin:0 auto 26px">
+        ${c.name} is drawn and built, and it goes on sale once it has been
+        through the same checks as every collection before it. Nothing here is
+        sold before it is finished.
+      </p>
+      <a class="btn" href="index.html#collections">See what's available now</a>
+    </div>
+  </section>`;
+
+document.getElementById('main').innerHTML = `
+  <div class="hero wrap">
+    <img src="assets/${c.id}.webp?v=${V}" alt="${c.name} coordinating wedding stationery collection illustration">
+    <p class="eyebrow">The Collection</p>
+    <div class="rule"></div>
+    <h1 class="serif">${c.name}</h1>
+    <p class="lede">${c.story}</p>
+    <div class="palette">${dotImg(c.swatch?c.swatch[0]:c.ink,44)}${dotImg(c.swatch?c.swatch[1]:c.gold,44)}${dotImg(c.swatch?c.swatch[2]:(c.band||c.gold),44)}</div>
+  </div>
+
+  <section class="wrap">
+    <div class="head">
+      <p class="eyebrow">The Collection</p>
+      <h2 class="serif">Four views of one world</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="views">${views}</div>
+  </section>
+  ${story}
+  ${extraEditorial}
+  ${seatingFeature}
+
+  <section class="wrap">
+    <div class="head">
+      <p class="eyebrow">Explore the Collection and Chapters</p>
+      <h2 class="serif">Eight ways in</h2>
+      <div class="rule"></div>
+      <p style="color:var(--soft);max-width:52ch;margin:14px auto 0">
+        ${live ? "The Complete Collection is available now." : "The Complete Collection is shown as a preview until its release checks are complete."} Individual chapters are previews and will be released separately after their own delivery checks.
+      </p>
+    </div>
+    <div class="bundles${hasEditorial ? ' editorial' : ''}">${bundleCards}${isLaunchCollection(c.id)?premiumCard:''}</div>${hasEditorial ? '<p class="story-note">AI-assisted styled lifestyle scenes inspired by our actual stationery. Digital templates only; props and decor are not included. See the product previews for exact artwork and sizes.</p>' : ''}
+  </section>
+  ${products}
+  <section class="wrap">
+    <div class="head"><p class="eyebrow">Also in the house</p><div class="rule"></div></div>
+    <div class="more">
+      ${COLLECTIONS.filter(x => x.id !== c.id).slice(0, 4).map(x => `
+        <a class="mini ${collectionBuyable(x.id) ? 'live' : ''}" href="${wgSeoLink('collection.html',x.id)}">
+          <div class="art"><img src="assets/${x.id}.webp?v=${V}" alt="${x.name}" loading="lazy"></div>
+          <h3 class="serif">${x.name}</h3>
+          <span>${collectionBuyable(x.id) ? 'Available' : 'Coming soon'}</span>
+        </a>`).join('')}
+    </div>
+  </section>`;
+</script>
+</body>
+</html>

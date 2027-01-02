@@ -58,16 +58,18 @@ header{position:sticky;top:0;z-index:50;background:rgba(248,246,242,.92);
 .back{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);
       white-space:nowrap;flex:none}
 .back:hover{color:var(--gold)}
-.hero{text-align:center;padding:clamp(56px,8vw,110px) 0 clamp(36px,5vw,66px)}
-.hero img{width:min(360px,62vw);margin:0 auto clamp(20px,3vw,36px)}
+.hero-art{width:100%;display:flex;align-items:center;justify-content:center;padding:clamp(28px,5vw,64px) 20px;background:var(--collection-band);background:linear-gradient(145deg,color-mix(in srgb,var(--collection-band) 84%,#F8F6F2),var(--collection-band))}
+.hero-art img{display:block;width:min(360px,62vw);height:auto;margin:0;max-width:100%}
+.hero{text-align:center;padding:clamp(34px,5vw,58px) 24px clamp(36px,5vw,66px)}
 .lede{font-size:1.06rem;color:var(--soft);max-width:56ch;margin:22px auto 0}
-.palette{display:flex;gap:16px;justify-content:center;align-items:center;margin-top:30px}
+.palette{display:flex;gap:22px;justify-content:center;align-items:center;margin-top:30px}
 /* AN <img> IN A FLEX ROW STRETCHES. The rule this replaced carried the
    width and height; dropping it left the dots to be sized by the flex
    container, which pulled three circles into three page-wide ellipses.
    flex:0 0 auto stops the growing, the explicit box stops the guessing,
    and max-width:none stops a global img rule shrinking them. */
-.palette .dot{display:block;flex:0 0 auto;width:44px;height:44px;border-radius:50%;max-width:none}
+.palette .dot{display:block;flex:0 0 auto;width:56px;height:56px;border-radius:50%;max-width:none;margin:0}
+@media(max-width:520px){.palette{gap:20px}.palette .dot{width:44px;height:44px}}
 /* ONE RULE, NOT TWO. A second  lower in the sheet was left
    behind when the border became a ring, and a duplicate selector is how a
    spacing change gets made twice and lands once. Gap is set above. */
@@ -150,8 +152,10 @@ footer{border-top:1px solid var(--stone);padding:56px 0 40px;text-align:center;c
 </header>
 
 <main id="main">
-  <div class="hero wrap">
+  <div class="hero-art" style="--collection-band:#C8A5A1">
     <img src="assets/EnglishRose.webp?v=20260906" alt="English Rose coordinating wedding stationery collection illustration">
+  </div>
+  <div class="hero wrap">
     <p class="eyebrow">01 / The Collection</p>
     <div class="rule"></div>
     <h1 class="serif">English Rose</h1>
@@ -218,8 +222,8 @@ footer{border-top:1px solid var(--stone);padding:56px 0 40px;text-align:center;c
   <a class="bcard has-photo" href="wedding-stationery-english-rose-digital-invitations.html">
     <img class="chapter-photo" src="assets/WG_EnglishRose_Online_Venue_Exact_fa72fabe5c.webp" width="1122" height="1402" loading="lazy" decoding="async" alt="Actual English Rose invitation PDF displayed on a supported tablet in a rose garden lounge"><div class="chapter-copy"><b>Your Wedding, Online</b><span>No printer required.</span><i>NZ$25 &middot; 28 pages &middot; Chapter preview</i></div>
   </a>
-  <a class="bcard" href="wedding-stationery-english-rose-planning.html">
-    <div class="chapter-copy"><b>The Planning</b><span>Everything in one place, before it gets away from you.</span><i>NZ$35 &middot; 218 pages &middot; Chapter preview</i></div>
+  <a class="bcard has-photo" href="wedding-stationery-english-rose-planning.html">
+    <img class="chapter-photo" src="assets/WG_EnglishRose_Planning_NativeExact_1379c7fcd2.webp" width="1122" height="1402" loading="lazy" decoding="async" alt="Actual English Rose A4 wedding day run sheet on an oak writing desk"><div class="chapter-copy"><b>The Planning</b><span>Everything in one place, before it gets away from you.</span><i>NZ$35 &middot; 218 pages &middot; Chapter preview</i></div>
   </a>
   <a class="bcard has-photo" href="wedding-stationery-english-rose-invitations.html">
     <img class="chapter-photo" src="assets/WG_EnglishRose_Invitation_OliviaJames_Exact_b5f005b691.webp" width="1122" height="1402" loading="lazy" decoding="async" alt="English Rose actual 5 by 7 invitation and 3.5 by 5 reply card on stone"><div class="chapter-copy"><b>The Invitation</b><span>The first thing anyone sees.</span><i>NZ$39 &middot; 56 pages &middot; Chapter preview</i></div>
@@ -242,7 +246,7 @@ footer{border-top:1px solid var(--stone);padding:56px 0 40px;text-align:center;c
       <div class="rule"></div>
     </div>
     <div class="list">
-      <div class="row"><h3 class="serif">The Invitation Suite</h3><p>11 pages — save the date, invitation, details, RSVP, order of service, QR cards, envelope face and liner, address labels</p></div><div class="row"><h3 class="serif">The Wedding Planner</h3><p>10 pages, A4 and US Letter, print or fillable</p></div><div class="row"><h3 class="serif">The Budget Planner</h3><p>Printable pages and a palette-matched spreadsheet</p></div><div class="row"><h3 class="serif">Menus</h3><p>Six designs — Plate, Chair, Bough, Hero, Ring, Border. One to five courses.</p></div><div class="row"><h3 class="serif">Place Cards</h3><p>Five options across two structures — four tent, one flat. Eighty cards from one master list.</p></div><div class="row"><h3 class="serif">Table Numbers</h3><p>Six designs, twelve numbers, card or tent</p></div><div class="row"><h3 class="serif">The Seating Plan &amp; Find Your Seat</h3><p>Working plan plus an A1 or 24×36 poster</p></div><div class="row"><h3 class="serif">Signage</h3><p>Welcome, Unplugged, Guest Book, Cards &amp; Gifts, The Bar, In Loving Memory, The Timeline</p></div><div class="row"><h3 class="serif">Favour Tags</h3><p>Four designs, editable quote, sign-off and date</p></div><div class="row"><h3 class="serif">The Thank You Bundle</h3><p>7 pages — cards, envelope, liner, address labels and a gift tracker</p></div><div class="row"><h3 class="serif">Day-Of Coordination</h3><p>9 pages that fill from one master sheet</p></div><div class="row"><h3 class="serif">Vendor Sheets</h3><p>Six briefs — photographer, florist, caterer, music, officiant, hair and make-up</p></div><div class="row"><h3 class="serif">The Wedding Website Kit</h3><p>A complete one-page site with RSVP and guest book forms</p></div><div class="row"><h3 class="serif">Keepsakes</h3><p>Vows, anniversary letter, open-when letters, Plan B, getting-ready timeline</p></div><div class="row"><h3 class="serif">And more</h3><p>Engagement announcements, rehearsal dinner, guest welcome guides, advice cards, toast cards, envelope etiquette, print shop guide</p></div>
+      <div class="row"><h3 class="serif">The Invitation Suite</h3><p>11 pages — save the date, invitation, details, RSVP, order of service, QR cards, envelope face and liner, address labels</p></div><div class="row"><h3 class="serif">The Wedding Planner</h3><p>10 pages, A4 and US Letter, print or fillable</p></div><div class="row"><h3 class="serif">The Budget Planner</h3><p>Printable pages and a palette-matched spreadsheet</p></div><div class="row"><h3 class="serif">Menus</h3><p>Six designs — Plate, Chair, Bough, Hero, Ring, Border. One to five courses.</p></div><div class="row"><h3 class="serif">Place Cards</h3><p>Five options across two structures — four tent, one flat. Eighty cards from one master list.</p></div><div class="row"><h3 class="serif">Table Numbers</h3><p>Six designs, twelve numbers, card or tent</p></div><div class="row"><h3 class="serif">The Seating Plan &amp; Find Your Seat</h3><p>Working seating plan and standard seating poster. Enhanced A1/A2 signage is offered separately in selected collections.</p></div><div class="row"><h3 class="serif">Signage</h3><p>Welcome, Unplugged, Guest Book, Cards &amp; Gifts, The Bar, In Loving Memory, The Timeline</p></div><div class="row"><h3 class="serif">Favour Tags</h3><p>Four designs, editable quote, sign-off and date</p></div><div class="row"><h3 class="serif">The Thank You Bundle</h3><p>7 pages — cards, envelope, liner, address labels and a gift tracker</p></div><div class="row"><h3 class="serif">Day-Of Coordination</h3><p>9 pages that fill from one master sheet</p></div><div class="row"><h3 class="serif">Vendor Sheets</h3><p>Six briefs — photographer, florist, caterer, music, officiant, hair and make-up</p></div><div class="row"><h3 class="serif">The Wedding Website Kit</h3><p>Downloadable wedding website kit, with setup guidance for your own personalised website and RSVP options.</p></div><div class="row"><h3 class="serif">Keepsakes</h3><p>Vows, anniversary letter, open-when letters, Plan B, getting-ready timeline</p></div><div class="row"><h3 class="serif">And more</h3><p>Engagement announcements, rehearsal dinner, guest welcome guides, advice cards, toast cards, envelope etiquette, print shop guide</p></div>
     </div>
   </section>
 
@@ -250,6 +254,8 @@ footer{border-top:1px solid var(--stone);padding:56px 0 40px;text-align:center;c
     <div class="buybox">
       <p class="eyebrow">The Complete Collection</p>
       <h2 class="serif" style="margin:12px 0 6px">English Rose</h2>
+      <p class="serif" style="font-size:clamp(1.34rem,3vw,1.7rem);color:var(--ink);margin:10px auto 8px;line-height:1.2">One collection. Seven chapters.</p>
+      <p style="color:var(--soft);max-width:50ch;margin:0 auto 20px">Personalise supported shared details once, choose coordinated editable print and digital stationery, and use the matching planning and guest-experience tools throughout your wedding.</p>
       <p style="color:var(--soft);max-width:46ch;margin:0 auto 8px">
         Five ZIP downloads. Follow the instructions in your Gumroad receipt or Etsy order to access your private buyer downloads. Enter your names and wedding date once in Wedding Details Studio, then personalise editable PDFs in free desktop Adobe Acrobat Reader. Choose print, digital or both.
       </p>
@@ -336,7 +342,7 @@ const live = collectionBuyable(c.id);
 
 /* Every bundle is reachable from every collection page, carrying the
    collection through in the query string so the bundle shows in ITS colours. */
-const chapterPhotos = {"EnglishRose":{"I_The_Announcement":{"src":"assets/WG_EnglishRose_Announcement_Venue_Exact_784127eeaf.webp","alt":"Actual English Rose five by seven inch save-the-date displayed on a mantel with blush roses","w":1122,"h":1402},"Ia_Your_Wedding_Online":{"src":"assets/WG_EnglishRose_Online_Venue_Exact_fa72fabe5c.webp","alt":"Actual English Rose invitation PDF displayed on a supported tablet in a rose garden lounge","w":1122,"h":1402},"III_The_Invitation":{"src":"assets/WG_EnglishRose_Invitation_OliviaJames_Exact_b5f005b691.webp","alt":"English Rose actual 5 by 7 invitation and 3.5 by 5 reply card on stone","w":1122,"h":1402},"IV_The_Ceremony":{"src":"assets/WG_EnglishRose_Ceremony_Venue_Exact_ab76b81da9.webp","alt":"Actual English Rose A5 Order of Service in a wicker basket at a rose garden ceremony aisle","w":1122,"h":1402},"V_The_Reception":{"src":"assets/WG_EnglishRose_Reception_OliviaJames_Exact_d50bd1285d.webp","alt":"English garden reception with actual A5 menu, centred place card and matching 5×4 inch table number","w":1122,"h":1402},"VI_With_Thanks":{"src":"assets/WG_EnglishRose_Thanks_Exact_06af175349.webp","alt":"English Rose A6 thank-you card beside tea and a pen","w":1122,"h":1402},"premium":{"src":"assets/WG_EnglishRose_Signage_OliviaJames_Exact_3d80df61ce.webp","alt":"English Rose actual A2 welcome sign on an easel in a rose garden, 42 by 59.4 cm","w":1122,"h":1402},"VI_The_Complete_Collection":{"src":"assets/WG_EnglishRose_Complete_OliviaJames_Exact_7ab87605b3.webp","alt":"English Rose A4 wedding planner and coordinated invitation and reply card","w":1122,"h":1402}}};
+const chapterPhotos = {"EnglishRose":{"I_The_Announcement":{"src":"assets/WG_EnglishRose_Announcement_Venue_Exact_784127eeaf.webp","alt":"Actual English Rose five by seven inch save-the-date displayed on a mantel with blush roses","w":1122,"h":1402},"Ia_Your_Wedding_Online":{"src":"assets/WG_EnglishRose_Online_Venue_Exact_fa72fabe5c.webp","alt":"Actual English Rose invitation PDF displayed on a supported tablet in a rose garden lounge","w":1122,"h":1402},"III_The_Invitation":{"src":"assets/WG_EnglishRose_Invitation_OliviaJames_Exact_b5f005b691.webp","alt":"English Rose actual 5 by 7 invitation and 3.5 by 5 reply card on stone","w":1122,"h":1402},"IV_The_Ceremony":{"src":"assets/WG_EnglishRose_Ceremony_Venue_Exact_ab76b81da9.webp","alt":"Actual English Rose A5 Order of Service in a wicker basket at a rose garden ceremony aisle","w":1122,"h":1402},"V_The_Reception":{"src":"assets/WG_EnglishRose_Reception_OliviaJames_Exact_d50bd1285d.webp","alt":"English garden reception with actual A5 menu, centred place card and matching 5×4 inch table number","w":1122,"h":1402},"VI_With_Thanks":{"src":"assets/WG_EnglishRose_Thanks_Exact_06af175349.webp","alt":"English Rose A6 thank-you card beside tea and a pen","w":1122,"h":1402},"premium":{"src":"assets/WG_EnglishRose_Signage_OliviaJames_Exact_3d80df61ce.webp","alt":"English Rose actual A2 welcome sign on an easel in a rose garden, 42 by 59.4 cm","w":1122,"h":1402},"VI_The_Complete_Collection":{"src":"assets/WG_EnglishRose_Complete_OliviaJames_Exact_7ab87605b3.webp","alt":"English Rose A4 wedding planner and coordinated invitation and reply card","w":1122,"h":1402},"II_The_Planning":{"src":"assets/WG_EnglishRose_Planning_NativeExact_1379c7fcd2.webp","alt":"Actual English Rose A4 wedding day run sheet on an oak writing desk","w":1122,"h":1402}}};
 const chapterPhoto = key => chapterPhotos[c.id]?.[key];
 const photoMarkup = key => { const p=chapterPhoto(key); return p ? `<img class="chapter-photo" src="${p.src}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async" alt="${p.alt}">` : ''; };
 const hasEditorial = !!chapterPhotos[c.id];
@@ -410,6 +416,8 @@ const products = live ? `
     <div class="buybox">
       <p class="eyebrow">The Complete Collection</p>
       <h2 class="serif" style="margin:12px 0 6px">${c.name}</h2>
+      <p class="serif" style="font-size:clamp(1.34rem,3vw,1.7rem);color:var(--ink);margin:10px auto 8px;line-height:1.2">One collection. Seven chapters.</p>
+      <p style="color:var(--soft);max-width:50ch;margin:0 auto 20px">Personalise supported shared details once, choose coordinated editable print and digital stationery, and use the matching planning and guest-experience tools throughout your wedding.</p>
       <p style="color:var(--soft);max-width:46ch;margin:0 auto 8px">
         Five ZIP downloads. Follow the instructions in your ${completeCollectionUrl(c.id) ? "Gumroad receipt or Etsy order" : "Etsy order"} to access your private buyer downloads. Enter your names and wedding date once in Wedding Details Studio, then personalise editable PDFs in free desktop Adobe Acrobat Reader. Choose print, digital or both.
       </p>
@@ -434,8 +442,10 @@ const products = live ? `
   </section>`;
 
 document.getElementById('main').innerHTML = `
-  <div class="hero wrap">
+  <div class="hero-art" style="--collection-band:${c.band}">
     <img src="assets/${c.id}.webp?v=${V}" alt="${c.name} coordinating wedding stationery collection illustration">
+  </div>
+  <div class="hero wrap">
     <p class="eyebrow">${collectionNumber(c.id)} / The Collection</p>
     <div class="rule"></div>
     <h1 class="serif">${c.name}</h1>

@@ -78,8 +78,10 @@ const SITE = {
    is just generic, which is the failure we can afford. */
 function applyHead({ title, description, image, path } = {}) {
   const origin = SITE.ORIGIN.replace(/\/+$/, '');
-  const url = origin + (path || location.pathname + location.search);
-  const card = origin + (image || SITE.DEFAULT_CARD);
+  const originalPath = path || location.pathname + location.search;
+  const url = origin + wgSeoCanonical(originalPath);
+  const productData = wgSeoData(originalPath);
+  const card = productData?.image[0] || origin + (image || SITE.DEFAULT_CARD);
   const desc = description ||
     document.querySelector('meta[name="description"]')?.content || '';
 
@@ -118,8 +120,55 @@ function applyHead({ title, description, image, path } = {}) {
         { tag: 'meta', [key]: prop, content: String(content) });
   }
 
+  wgPaintProductData(originalPath);
   if (description) {
     set('meta[name="description"]',
         { tag: 'meta', name: 'description', content: description });
   }
+}
+
+/* Stable public SEO URLs. Legacy query URLs keep functioning. Generated HTML is rebuilt from the same data and templates. */
+const WG_SEO_CHAPTERS = Object.freeze({
+  VI_The_Complete_Collection:'complete', I_The_Announcement:'announcement', Ia_Your_Wedding_Online:'digital-invitations',
+  II_The_Planning:'planning', III_The_Invitation:'invitations', IV_The_Ceremony:'ceremony', V_The_Reception:'reception', VI_With_Thanks:'thank-you'
+});
+function wgThemeSlug(id){ return id.replace(/([a-z0-9])([A-Z])/g,'$1-$2').toLowerCase(); }
+function wgSeoPath(file,id,b){
+  const s=wgThemeSlug(id);
+  if(file==='collection.html') return '/wedding-stationery-'+s+'.html';
+  if(file==='bundle.html' && WG_SEO_CHAPTERS[b]) return '/wedding-stationery-'+s+'-'+WG_SEO_CHAPTERS[b]+'.html';
+  if(file==='large-format-signage.html') return '/wedding-signage-'+s+'.html';
+  return null;
+}
+function wgSeoCanonical(path){
+  const u=new URL(path,SITE.ORIGIN), file=u.pathname.slice(1), id=u.searchParams.get('c'), b=u.searchParams.get('b');
+  if(typeof COLLECTIONS==='undefined'||!id||!COLLECTIONS.some(c=>c.id===id)) return path;
+  if(file==='large-format-signage.html' && (typeof WG_LAUNCH==='undefined'||!WG_LAUNCH.launchOrder.includes(id))) return path;
+  return wgSeoPath(file,id,b)||path;
+}
+function wgSeoData(path){
+  if(typeof COLLECTIONS==='undefined'||typeof WG_LAUNCH==='undefined') return null;
+  const u=new URL(path,SITE.ORIGIN), file=u.pathname.slice(1), id=u.searchParams.get('c'), b=u.searchParams.get('b');
+  const c=COLLECTIONS.find(x=>x.id===id); if(!c) return null;
+  const sign=file==='large-format-signage.html';
+  const complete=file==='bundle.html'&&b==='VI_The_Complete_Collection';
+  const offerUrl=sign?premiumCollectionUrl(id):complete?completeCollectionUrl(id):null;
+  // Only direct offers with an exact verified variant and price, not preview/indicative or Etsy-only products.
+  if(!offerUrl) return null;
+  const price=sign?WG_LAUNCH.premiumPrice:BUNDLES.find(x=>x.id===b).price;
+  const image=sign?WG_PREMIUM_ART[id]?.welcome || 'assets/premium-signage/'+id+'-welcome.webp':
+    'assets/'+id.toLowerCase()+'/'+PORTRAITS[id.toLowerCase()][b];
+  const canonical=SITE.ORIGIN+wgSeoCanonical(path);
+  return {'@context':'https://schema.org','@type':'Product',name:c.name+(sign?' A1 and A2 Wedding Signage Collection':' Complete Printable Wedding Stationery Collection'),
+    description:sign?'Digital download: matching printable and editable welcome signs and seating charts in A1 and A2. Printing and props not included.':
+      'Digital wedding stationery templates: coordinated invitations, planners, ceremony and reception details, standard signage, and thank-you cards. Nothing physical is shipped. Premium A1/A2 signage is sold separately.',
+    image:[new URL(image,SITE.ORIGIN+'/').href],brand:{'@type':'Brand',name:SITE.NAME},url:canonical,
+    offers:{'@type':'Offer',url:offerUrl,priceCurrency:'NZD',price,availability:'https://schema.org/InStock'}};
+}
+function wgSeoLink(file,id,b){return (wgSeoPath(file,id,b)||('/'+file)).slice(1);}
+function wgPaintProductData(path){
+  const item=wgSeoData(path), old=document.getElementById('wg-seo-product');
+  if(!item){if(old)old.remove();return}
+  const tag=old||document.createElement('script');tag.id='wg-seo-product';tag.type='application/ld+json';
+  tag.textContent=JSON.stringify(item);if(!old)document.head.appendChild(tag);
 }

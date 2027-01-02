@@ -176,12 +176,12 @@ const id = new URLSearchParams(location.search).get('c') || 'Kyoto';
   applyHead({
     title: `${c0.name} — Printable Wedding Stationery — ${SITE.NAME}`,
     description: `${c0.line} ${c0.story}`.slice(0, 300),
-    image: `/assets/${c0.id}.jpg`,
+    image: `/assets/${c0.id}.webp`,
     path: `/collection.html?c=${c0.id}`,
   });
 })();
 const c  = COLLECTIONS.find(x => x.id === id) || COLLECTIONS[0];
-document.title = c.name + ' — Willow & Gild';
+// applyHead sets the complete descriptive document title.
 
 const live = collectionBuyable(c.id);
 
@@ -192,10 +192,10 @@ const chapterPhoto = key => chapterPhotos[c.id]?.[key];
 const photoMarkup = key => { const p=chapterPhoto(key); return p ? `<img class="chapter-photo" src="${p.src}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async" alt="${p.alt}">` : ''; };
 const hasEditorial = !!chapterPhotos[c.id];
 const bundleCards = (typeof BUNDLES === 'undefined' ? [] : BUNDLES).map(x => `
-  <a class="bcard${x.hero ? ' hero' : ''}${chapterPhoto(x.id) ? ' has-photo' : ''}" href="bundle.html?b=${x.id}&c=${c.id}">
+  <a class="bcard${x.hero ? ' hero' : ''}${chapterPhoto(x.id) ? ' has-photo' : ''}" href="${wgSeoLink('bundle.html',c.id,x.id)}">
     ${photoMarkup(x.id)}<div class="chapter-copy"><b>${x.name}</b><span>${x.line}</span><i>NZ$${x.price}${x.pages && !x.hero ? ' &middot; ' + x.pages + ' pages' : ''}${!x.hero ? ' &middot; Chapter preview' : live ? ' &middot; Available' : ' &middot; Preview'}</i></div>
   </a>`).join('');
-const premiumCard = `<a class="bcard hero${chapterPhoto('premium')?' has-photo':''}" href="large-format-signage.html?c=${c.id}">${photoMarkup('premium')}<div class="chapter-copy"><b>The Large Format Signage Collection</b><span>Matching Welcome and Find Your Seat · 22 PDFs · A1 59.4 × 84.1 cm · A2 42 × 59.4 cm</span><i>NZ$29 · ${premiumCollectionUrl(c.id) ? "Available separately" : "Preview"}</i></div></a>`;
+const premiumCard = `<a class="bcard hero${chapterPhoto('premium')?' has-photo':''}" href="${wgSeoLink('large-format-signage.html',c.id)}">${photoMarkup('premium')}<div class="chapter-copy"><b>The Large Format Signage Collection</b><span>Matching Welcome and Find Your Seat · 22 PDFs · A1 59.4 × 84.1 cm · A2 42 × 59.4 cm</span><i>NZ$29 · ${premiumCollectionUrl(c.id) ? "Available separately" : "Preview"}</i></div></a>`;
 
 /* FOUR VIEWS, AND ONLY THE ONES THAT EXIST.
    The plate is the table, the chair is the room, the hero is the drawing the
@@ -241,10 +241,10 @@ const buttons = [
   etsyCollectionUrl(c.id) ? `<a class="btn${completeCollectionUrl(c.id) ? '' : ' solid'}" href="${etsyCollectionUrl(c.id)}" data-buy>Buy on Etsy</a>` : '',
 ].filter(Boolean).join('');
 
-const seatingFeature = c.id === 'EnglishRose' ? `<section class="wrap"><div class="head"><p class="eyebrow">Plan it together</p><h2 class="serif">A little room to play</h2><div class="rule"></div></div><div class="story-grid portraits seating-feature"><figure><div class="seating-copy"><p class="eyebrow">Make the room yours</p><h3 class="serif" style="font-size:clamp(1.5rem,3vw,2.4rem)">Arrange, move and imagine.</h3><p>Arrange printable table and guest cutouts until the room feels right. When using different paper sizes, keep all pieces at the same print scale.</p></div></figure><figure><div class="seating-copy"><p class="eyebrow">Plan with confidence</p><h3 class="serif" style="font-size:clamp(1.5rem,3vw,2.4rem)">From floor plan to place card.</h3><p>Try the interactive seating planner, or print the cutout designs included in the complete collection. Check your printer scaling and venue dimensions first.</p><p><a href="seating-planner.html">Open the interactive seating planner →</a></p><p><a href="bundle.html?b=V_The_Reception&amp;c=EnglishRose">Explore reception stationery →</a></p></div></figure></div><p class="story-note">Printable templates only. Exact cutout sizes are in the actual product files.</p></section>` : '';
+const seatingFeature = c.id === 'EnglishRose' ? `<section class="wrap"><div class="head"><p class="eyebrow">Plan it together</p><h2 class="serif">A little room to play</h2><div class="rule"></div></div><div class="story-grid portraits seating-feature"><figure><div class="seating-copy"><p class="eyebrow">Make the room yours</p><h3 class="serif" style="font-size:clamp(1.5rem,3vw,2.4rem)">Arrange, move and imagine.</h3><p>Arrange printable table and guest cutouts until the room feels right. When using different paper sizes, keep all pieces at the same print scale.</p></div></figure><figure><div class="seating-copy"><p class="eyebrow">Plan with confidence</p><h3 class="serif" style="font-size:clamp(1.5rem,3vw,2.4rem)">From floor plan to place card.</h3><p>Try the interactive seating planner, or print the cutout designs included in the complete collection. Check your printer scaling and venue dimensions first.</p><p><a href="seating-planner.html">Open the interactive seating planner →</a></p><p><a href="wedding-stationery-english-rose-reception.html">Explore reception stationery →</a></p></div></figure></div><p class="story-note">Printable templates only. Exact cutout sizes are in the actual product files.</p></section>` : '';
 const story = ""; // Hold foreground people and hands; native previews remain.
 const editorialItems=BUNDLES.flatMap(ch=>editorialMoments(c.id,ch.id).map(p=>[ch.id,p]));
-const extraEditorial=editorialItems.length ? `<section class="wrap"><div class="head"><p class="eyebrow">Moments in the story</p><h2 class="serif">Your wedding, beautifully yours</h2><div class="rule"></div></div><div class="editorial-feature-grid">${editorialItems.map(([key,p])=>`<figure><a href="bundle.html?b=${key}&amp;c=${c.id}"><img src="${p.src}" alt="${p.alt}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"></a><figcaption><h3 class="serif">${p.label}</h3><p>${p.copy}</p><a href="bundle.html?b=${key}&amp;c=${c.id}">Explore the chapter</a></figcaption></figure>`).join('')}</div><p class="story-note">AI-assisted styled inspiration based on our stationery. Digital templates only; props and decor are not included. See product previews for exact artwork and sizes.</p></section>` : '';
+const extraEditorial=editorialItems.length ? `<section class="wrap"><div class="head"><p class="eyebrow">Moments in the story</p><h2 class="serif">Your wedding, beautifully yours</h2><div class="rule"></div></div><div class="editorial-feature-grid">${editorialItems.map(([key,p])=>`<figure><a href="${wgSeoLink('bundle.html',c.id,key)}"><img src="${p.src}" alt="${p.alt}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"></a><figcaption><h3 class="serif">${p.label}</h3><p>${p.copy}</p><a href="${wgSeoLink('bundle.html',c.id,key)}">Explore the chapter</a></figcaption></figure>`).join('')}</div><p class="story-note">AI-assisted styled inspiration based on our stationery. Digital templates only; props and decor are not included. See product previews for exact artwork and sizes.</p></section>` : '';
 const products = live ? `
   <section class="wrap">
     <div class="head">
@@ -286,7 +286,7 @@ const products = live ? `
 
 document.getElementById('main').innerHTML = `
   <div class="hero wrap">
-    <img src="assets/${c.id}.webp?v=${V}" alt="${c.name}">
+    <img src="assets/${c.id}.webp?v=${V}" alt="${c.name} coordinating wedding stationery collection illustration">
     <p class="eyebrow">The Collection</p>
     <div class="rule"></div>
     <h1 class="serif">${c.name}</h1>
@@ -322,7 +322,7 @@ document.getElementById('main').innerHTML = `
     <div class="head"><p class="eyebrow">Also in the house</p><div class="rule"></div></div>
     <div class="more">
       ${COLLECTIONS.filter(x => x.id !== c.id).slice(0, 4).map(x => `
-        <a class="mini ${collectionBuyable(x.id) ? 'live' : ''}" href="collection.html?c=${x.id}">
+        <a class="mini ${collectionBuyable(x.id) ? 'live' : ''}" href="${wgSeoLink('collection.html',x.id)}">
           <div class="art"><img src="assets/${x.id}.webp?v=${V}" alt="${x.name}" loading="lazy"></div>
           <h3 class="serif">${x.name}</h3>
           <span>${collectionBuyable(x.id) ? 'Available' : 'Coming soon'}</span>

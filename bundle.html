@@ -208,17 +208,17 @@ const q = new URLSearchParams(location.search);
   const b0 = (typeof BUNDLES !== 'undefined') && BUNDLES.find(x => x.id === bid);
   if (!c0 || !b0) return;
   applyHead({
-    title: `${b0.name} — ${c0.name} — ${SITE.NAME}`,
-    description: `${b0.name}: ${b0.blurb || b0.line || ''} From the ${c0.name} collection.`.slice(0, 300),
-    image: `/assets/${c0.id}.jpg`,
+    title: `${c0.name} ${b0.name} | Printable Wedding Stationery | ${SITE.NAME}`,
+    description: `${c0.name} ${b0.name}: ${b0.line} Digital wedding stationery templates. ${bundleBuyable(cid,bid)?'Available as a digital download.':'Product preview; not sold separately yet.'}`.slice(0, 200),
+    image: `/assets/${c0.id}.webp`,
     path: `/bundle.html?c=${cid}&b=${bid}`,
   });
 })();
 const b = BUNDLES.find(x => x.id === q.get('b')) || BUNDLES[0];
 const c = COLLECTIONS.find(x => x.id === q.get('c')) || COLLECTIONS[0];
 const buyDirect = bundleBuyable(c.id,b.id) ? completeCollectionUrl(c.id) : null;
-document.title = b.name.replace('&amp;','&') + ' — ' + c.name + ' — Willow & Gild';
-document.getElementById('back').href = 'collection.html?c=' + c.id;
+// applyHead sets the descriptive document title.
+document.getElementById('back').href = wgSeoLink('collection.html',c.id);
 document.getElementById('back').textContent = '← ' + c.name;
 
 /* Two shopfronts, and only the ones that exist — same rule as the collection
@@ -286,7 +286,7 @@ const picks = c.id === "EnglishRose" ? [] : editorialMoments(c.id,b.id); // Hold
 const chapterStory = picks.map(pick=>`<section class="chapter-story"><img src="${pick.src.startsWith('assets/') ? pick.src : 'assets/'+pick.src}" width="${pick.w||1122}" height="${pick.h||1402}" alt="${pick.alt}" loading="lazy"><div><p class="eyebrow">A moment in the story</p><h2 class="serif">${pick.label}</h2><p>${pick.copy}</p><small>AI-assisted styled inspiration based on our stationery; people are fictional where shown. Digital templates only; props and decor not included. See the actual product previews for artwork and sizes.</small></div></section>`).join('');
 document.getElementById('main').innerHTML = `
   <figure class="portrait">
-    <img src="${PORTRAIT[0]}" alt="${b.name} — what is inside" loading="eager"
+    <img src="${PORTRAIT[0]}" alt="${c.name} ${b.name} printable wedding stationery product preview" loading="eager"
          data-try="0" onerror="nextPortrait(this)">
   </figure>
 
@@ -320,7 +320,7 @@ document.getElementById('main').innerHTML = `
     ${rows.length ? `<div class="grid">${rows.map(r => `${r.section ? `
       <p class="phase">${r.section}</p>` : ''}
       <figure class="item${r.all ? ' many' : ''}"${r.all ? ` data-all="${r.all.join(',')}" data-name="${r.name}" data-note="${r.note || ''}" tabindex="0" role="button" aria-label="${r.name}, ${r.pages || r.all.length} pages — open"` : ''}>
-        <img src="assets/${c.id.toLowerCase()}/${r.icon}?v=${V}" alt="${r.name}" loading="lazy"
+        <img src="assets/${c.id.toLowerCase()}/${r.icon}?v=${V}" alt="${c.name} ${r.name} stationery design preview" loading="lazy"
              onerror="this.closest('figure').classList.add('gone')">
         <!-- THE BADGE COUNTS PAGES WHERE THE ROW KNOWS ITS PAGE COUNT.
              A page gallery de-dupes renders that look alike, so a twelve-page
@@ -369,7 +369,7 @@ document.getElementById('main').innerHTML = `
     <div class="head"><p class="eyebrow">Other Bundles in ${c.name}</p><div class="rule"></div></div>
     <div class="more">
       ${BUNDLES.filter(x => x.id !== b.id).slice(0, 4).map(x => `
-        <a class="mini" href="bundle.html?b=${x.id}&c=${c.id}">
+        <a class="mini" href="${wgSeoLink('bundle.html',c.id,x.id)}">
           <b>${x.name}</b><span>${x.line}</span><i>NZ$${x.price}</i>
         </a>`).join('')}
     </div>

@@ -152,7 +152,7 @@ footer{border-top:1px solid var(--stone);padding:56px 0 40px;text-align:center;c
 <main id="main">
   <div class="hero wrap">
     <img src="assets/Riviera.webp?v=20260906" alt="Riviera coordinating wedding stationery collection illustration">
-    <p class="eyebrow">The Collection</p>
+    <p class="eyebrow">11 / The Collection</p>
     <div class="rule"></div>
     <h1 class="serif">Riviera</h1>
     <p class="lede">The southern coast in high summer — lemon trees, tiled terraces and water you can see the bottom of.</p>
@@ -423,7 +423,7 @@ const products = live ? `
 document.getElementById('main').innerHTML = `
   <div class="hero wrap">
     <img src="assets/${c.id}.webp?v=${V}" alt="${c.name} coordinating wedding stationery collection illustration">
-    <p class="eyebrow">The Collection</p>
+    <p class="eyebrow">${collectionNumber(c.id)} / The Collection</p>
     <div class="rule"></div>
     <h1 class="serif">${c.name}</h1>
     <p class="lede">${c.story}</p>

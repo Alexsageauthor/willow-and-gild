@@ -40,6 +40,13 @@
    would put on her bridesmaids, her flowers and her table. ink/gold/band are
    untouched and keep doing their typographic jobs.
    --------------------------------------------------------------------------- */
+// Stable editorial collection numbers are independent of purchase availability and sorting.
+const WG_COLLECTION_NUMBER_ORDER = Object.freeze(["EnglishRose","Kyoto","MidCentury","OliveGold","BlueWillow","Conservatory","ArtDeco","Winter","Woodlands","Classic","Riviera","Orchard","Vineyard","Gold","Nocturne","Nordic","Chateau","Minimal"]);
+function collectionNumber(id) {
+  const index = WG_COLLECTION_NUMBER_ORDER.indexOf(id);
+  return index < 0 ? "" : String(index + 1).padStart(2, "0");
+}
+
 const COLLECTIONS = [
 
   { id: 'Kyoto',

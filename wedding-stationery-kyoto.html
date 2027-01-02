@@ -152,7 +152,7 @@ footer{border-top:1px solid var(--stone);padding:56px 0 40px;text-align:center;c
 <main id="main">
   <div class="hero wrap">
     <img src="assets/Kyoto.webp?v=20260906" alt="Kyoto coordinating wedding stationery collection illustration">
-    <p class="eyebrow">The Collection</p>
+    <p class="eyebrow">02 / The Collection</p>
     <div class="rule"></div>
     <h1 class="serif">Kyoto</h1>
     <p class="lede">Drawn from the stillness of a Japanese garden — paired cranes, cherry blossom on a bare branch, and the restraint of a room where nothing is there by accident. Sage and antique gold on warm ivory.</p>
@@ -436,7 +436,7 @@ const products = live ? `
 document.getElementById('main').innerHTML = `
   <div class="hero wrap">
     <img src="assets/${c.id}.webp?v=${V}" alt="${c.name} coordinating wedding stationery collection illustration">
-    <p class="eyebrow">The Collection</p>
+    <p class="eyebrow">${collectionNumber(c.id)} / The Collection</p>
     <div class="rule"></div>
     <h1 class="serif">${c.name}</h1>
     <p class="lede">${c.story}</p>

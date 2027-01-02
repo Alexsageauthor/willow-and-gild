@@ -262,7 +262,7 @@ footer .brand img{height:26px}
 <section id="collections" class="wrap">
   <div class="head rv">
     <p class="eyebrow">The Collections</p>
-    <h2><span data-collection-count="cap">Eighteen</span> worlds, <span id="ready-count">nine</span> ready to shop</h2>
+    <h2><span data-collection-count="cap">Eighteen</span> worlds, <span id="ready-count">ten</span> ready to shop</h2>
     <div class="rule"></div>
     <div class="journey-strip">
       <span>Get engaged</span><span class="arr">→</span>
@@ -273,7 +273,7 @@ footer .brand img{height:26px}
       <span>Reception</span><span class="arr">→</span>
       <span>Thank everyone</span>
     </div>
-    <p>Choose your wedding aesthetic first. Explore all eighteen palettes. <span id="ready-copy">Nine complete wedding stationery suites are available now.</span> Preview the whole house while more collections complete final release checks.</p>
+    <p>Choose your wedding aesthetic first. Explore all eighteen palettes. <span id="ready-copy">Ten complete wedding stationery suites are available now.</span> Preview the whole house while more collections complete final release checks.</p>
   </div>
 
   <!-- PICK AND MIX, SAID PLAINLY AND EARLY.
@@ -651,6 +651,46 @@ footer .brand img{height:26px}
            the same reason — a border colour is rewritten, an inset shadow is not. -->
       <div class="swatch"><img class='dot' width='30' height='30' alt='' src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'30'%20height%3D'30'%3E%3Ccircle%20cx%3D'15'%20cy%3D'15'%20r%3D'13.5'%20fill%3D'%232F4A32'%20stroke%3D'%23A9853F'%20stroke-width%3D'1.5'%2F%3E%3C%2Fsvg%3E"><img class='dot' width='30' height='30' alt='' src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'30'%20height%3D'30'%3E%3Ccircle%20cx%3D'15'%20cy%3D'15'%20r%3D'13.5'%20fill%3D'%237C8B5E'%20stroke%3D'%23A9853F'%20stroke-width%3D'1.5'%2F%3E%3C%2Fsvg%3E"><img class='dot' width='30' height='30' alt='' src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'30'%20height%3D'30'%3E%3Ccircle%20cx%3D'15'%20cy%3D'15'%20r%3D'13.5'%20fill%3D'%23B8AE93'%20stroke%3D'%23A9853F'%20stroke-width%3D'1.5'%2F%3E%3C%2Fsvg%3E"></div>
       <span class="tag">Shop the collection</span>
+    </div></a><a class="card live rv" href="wedding-stationery-classic.html">
+    <div class="art" style="--collection-band:#3C4045"><img src="assets/Classic.webp?v=20260906" alt="Classic collection" loading="lazy"></div>
+    <div class="body">
+      <h3 class="serif">Classic</h3>
+      <p>Engraved formality, done properly.</p>
+      <!-- THREE DOTS, THREE DIFFERENT ANSWERS: ink, band, gold.
+           The middle dot moved from gold to band because gold repeats across
+           lanes — average dE 10.3, and two lanes share a hex outright. That
+           fixed lane against lane and broke dot against dot: with paper in the
+           third slot, Classic showed ink #33363B beside band #3C4045 at dE 4.4,
+           Chateau 7.1, MidCentury 10.8. Under about dE 12 at 15px two dots read
+           as one colour, so three lanes were showing what looked like a single
+           black dot and a white one, and MidCentury's walnut #4A3728 — the one
+           colour Kelly names when she names the lane — was invisible.
+           THE THIRD DOT WAS var(--paper) ON ALL SEVENTEEN CARDS. A swatch that
+           is identical for every collection carries no information about any of
+           them; it was the cream of the card it was already sitting on. Gold in
+           that slot is per-lane, always light against the two darks, and puts
+           MidCentury's tan #AE8E5A back on the card its own story line promises
+           mustard and teak.
+           THE ORDER IS PART OF THE FIX. ink, band, gold still stood Classic's
+           two darks side by side at dE 4.4 and Chateau's at 7.1 — the eye reads
+           TOUCHING dots, so a light dot between the two darks does the work.
+           Ordered ink, gold, band the worst adjacent gap on any lane is 11.5.
+           -->
+      <!-- THE DOTS ARE DRAWN AS GRADIENTS, NOT AS A FLAT background-color, AND
+           THAT IS THE WHOLE FIX. Sampled off Kelly's two screenshots, Woodlands'
+           ink #3A4A3E rendered #AEB8B0 on the wall and #030F05 on this page — the
+           same hex, two different colours, neither of them the real one. Samsung
+           Browser's forced dark mode rewrites flat background-color: on the wall the
+           dots sit inside .card, which is cream, so the card and its contents are
+           INVERTED and the dots come out pale; here they sit on the dark page and
+           are DARKENED instead. Three passes went hunting a wrong value in the CSS
+           when both pages had always emitted the same correct one.
+           A FORCED-DARK BROWSER REWRITES COLOURS AND WILL NOT ASK. It leaves images
+           and gradients alone, so a two-stop linear-gradient of one colour is a flat
+           swatch the algorithm will not touch. The ring is drawn with box-shadow for
+           the same reason — a border colour is rewritten, an inset shadow is not. -->
+      <div class="swatch"><img class='dot' width='30' height='30' alt='' src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'30'%20height%3D'30'%3E%3Ccircle%20cx%3D'15'%20cy%3D'15'%20r%3D'13.5'%20fill%3D'%23E8DFC9'%20stroke%3D'%23A9853F'%20stroke-width%3D'1.5'%2F%3E%3C%2Fsvg%3E"><img class='dot' width='30' height='30' alt='' src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'30'%20height%3D'30'%3E%3Ccircle%20cx%3D'15'%20cy%3D'15'%20r%3D'13.5'%20fill%3D'%23B79447'%20stroke%3D'%23A9853F'%20stroke-width%3D'1.5'%2F%3E%3C%2Fsvg%3E"><img class='dot' width='30' height='30' alt='' src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'30'%20height%3D'30'%3E%3Ccircle%20cx%3D'15'%20cy%3D'15'%20r%3D'13.5'%20fill%3D'%233A3B3E'%20stroke%3D'%23A9853F'%20stroke-width%3D'1.5'%2F%3E%3C%2Fsvg%3E"></div>
+      <span class="tag">Shop the collection</span>
     </div></a><a class="card soon rv" href="wedding-stationery-riviera.html">
     <div class="art" style="--collection-band:#4E7A94"><img src="assets/Riviera.webp?v=20260906" alt="Riviera collection" loading="lazy"></div>
     <div class="body">
@@ -971,46 +1011,6 @@ footer .brand img{height:26px}
            the same reason — a border colour is rewritten, an inset shadow is not. -->
       <div class="swatch"><img class='dot' width='30' height='30' alt='' src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'30'%20height%3D'30'%3E%3Ccircle%20cx%3D'15'%20cy%3D'15'%20r%3D'13.5'%20fill%3D'%23EDE7DC'%20stroke%3D'%23A9853F'%20stroke-width%3D'1.5'%2F%3E%3C%2Fsvg%3E"><img class='dot' width='30' height='30' alt='' src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'30'%20height%3D'30'%3E%3Ccircle%20cx%3D'15'%20cy%3D'15'%20r%3D'13.5'%20fill%3D'%23C9C0B0'%20stroke%3D'%23A9853F'%20stroke-width%3D'1.5'%2F%3E%3C%2Fsvg%3E"><img class='dot' width='30' height='30' alt='' src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'30'%20height%3D'30'%3E%3Ccircle%20cx%3D'15'%20cy%3D'15'%20r%3D'13.5'%20fill%3D'%236F6A60'%20stroke%3D'%23A9853F'%20stroke-width%3D'1.5'%2F%3E%3C%2Fsvg%3E"></div>
       <span class="tag">Coming next</span>
-    </div></a><a class="card soon rv" href="wedding-stationery-classic.html">
-    <div class="art" style="--collection-band:#3C4045"><img src="assets/Classic.webp?v=20260906" alt="Classic collection" loading="lazy"></div>
-    <div class="body">
-      <h3 class="serif">Classic</h3>
-      <p>Engraved formality, done properly.</p>
-      <!-- THREE DOTS, THREE DIFFERENT ANSWERS: ink, band, gold.
-           The middle dot moved from gold to band because gold repeats across
-           lanes — average dE 10.3, and two lanes share a hex outright. That
-           fixed lane against lane and broke dot against dot: with paper in the
-           third slot, Classic showed ink #33363B beside band #3C4045 at dE 4.4,
-           Chateau 7.1, MidCentury 10.8. Under about dE 12 at 15px two dots read
-           as one colour, so three lanes were showing what looked like a single
-           black dot and a white one, and MidCentury's walnut #4A3728 — the one
-           colour Kelly names when she names the lane — was invisible.
-           THE THIRD DOT WAS var(--paper) ON ALL SEVENTEEN CARDS. A swatch that
-           is identical for every collection carries no information about any of
-           them; it was the cream of the card it was already sitting on. Gold in
-           that slot is per-lane, always light against the two darks, and puts
-           MidCentury's tan #AE8E5A back on the card its own story line promises
-           mustard and teak.
-           THE ORDER IS PART OF THE FIX. ink, band, gold still stood Classic's
-           two darks side by side at dE 4.4 and Chateau's at 7.1 — the eye reads
-           TOUCHING dots, so a light dot between the two darks does the work.
-           Ordered ink, gold, band the worst adjacent gap on any lane is 11.5.
-           -->
-      <!-- THE DOTS ARE DRAWN AS GRADIENTS, NOT AS A FLAT background-color, AND
-           THAT IS THE WHOLE FIX. Sampled off Kelly's two screenshots, Woodlands'
-           ink #3A4A3E rendered #AEB8B0 on the wall and #030F05 on this page — the
-           same hex, two different colours, neither of them the real one. Samsung
-           Browser's forced dark mode rewrites flat background-color: on the wall the
-           dots sit inside .card, which is cream, so the card and its contents are
-           INVERTED and the dots come out pale; here they sit on the dark page and
-           are DARKENED instead. Three passes went hunting a wrong value in the CSS
-           when both pages had always emitted the same correct one.
-           A FORCED-DARK BROWSER REWRITES COLOURS AND WILL NOT ASK. It leaves images
-           and gradients alone, so a two-stop linear-gradient of one colour is a flat
-           swatch the algorithm will not touch. The ring is drawn with box-shadow for
-           the same reason — a border colour is rewritten, an inset shadow is not. -->
-      <div class="swatch"><img class='dot' width='30' height='30' alt='' src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'30'%20height%3D'30'%3E%3Ccircle%20cx%3D'15'%20cy%3D'15'%20r%3D'13.5'%20fill%3D'%23E8DFC9'%20stroke%3D'%23A9853F'%20stroke-width%3D'1.5'%2F%3E%3C%2Fsvg%3E"><img class='dot' width='30' height='30' alt='' src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'30'%20height%3D'30'%3E%3Ccircle%20cx%3D'15'%20cy%3D'15'%20r%3D'13.5'%20fill%3D'%23B79447'%20stroke%3D'%23A9853F'%20stroke-width%3D'1.5'%2F%3E%3C%2Fsvg%3E"><img class='dot' width='30' height='30' alt='' src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'30'%20height%3D'30'%3E%3Ccircle%20cx%3D'15'%20cy%3D'15'%20r%3D'13.5'%20fill%3D'%233A3B3E'%20stroke%3D'%23A9853F'%20stroke-width%3D'1.5'%2F%3E%3C%2Fsvg%3E"></div>
-      <span class="tag">Coming next</span>
     </div></a></div>
 </section>
 
@@ -1221,7 +1221,7 @@ const grid = document.getElementById('grid');
 const heroTheme=COLLECTIONS.find(c=>c.id==='EnglishRose');
 if(heroTheme)document.querySelector('.editorial-paper')?.style.setProperty('--collection-band',heroTheme.band);
 const readyCount=COLLECTIONS.filter(c=>collectionBuyable(c.id)).length;
-const readyWord=readyCount===9?'nine':readyCount===5?'five':String(readyCount);
+const readyWord=readyCount===10?'ten':readyCount===9?'nine':readyCount===5?'five':String(readyCount);
 document.getElementById('ready-count').textContent=readyWord;
 document.getElementById('ready-copy').textContent=readyWord.replace(/^./,x=>x.toUpperCase())+' complete wedding stationery suites are available now.';
 grid.innerHTML = foundingOrder(COLLECTIONS).map(c => {

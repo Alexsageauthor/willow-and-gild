@@ -3,7 +3,7 @@
  * Separate chapter entitlement not yet verified: no chapter purchase links. */
 const WG_LAUNCH = Object.freeze({
   launchOrder: Object.freeze(['EnglishRose','Kyoto','MidCentury','OliveGold','BlueWillow','Conservatory','ArtDeco','Winter','Woodlands']),
-  completeReadyIds: Object.freeze(['EnglishRose','Kyoto','MidCentury','OliveGold','BlueWillow','Conservatory','ArtDeco','Winter','Woodlands']),
+  completeReadyIds: Object.freeze(['EnglishRose','Kyoto','MidCentury','OliveGold','BlueWillow','Conservatory','ArtDeco','Winter','Woodlands','Classic']),
   completeUrl: 'https://willowandgild.gumroad.com/l/cumsgm',
   completeVariants: Object.freeze({
     EnglishRose:'-YcL0_iUBeulqpzSQM5ZxA%3D%3D',
@@ -15,7 +15,8 @@ const WG_LAUNCH = Object.freeze({
     Conservatory:'DxPbXLPALnZdfi08xPWGWQ%3D%3D',
     ArtDeco:'9YUHw6zbPkgi26gddQUa9w%3D%3D',
     Winter:'NA4fs_LJ6l6XmtoKCiLpzw%3D%3D',
-    Woodlands:'dTh_yoKxdTgoVLGHAR2ROg%3D%3D'
+    Woodlands:'dTh_yoKxdTgoVLGHAR2ROg%3D%3D',
+    Classic:'ZdnN1ltRfTvCh9fgOTWxrg%3D%3D'
   }),
   etsyListings: Object.freeze({
     EnglishRose: "https://www.etsy.com/nz/listing/4652482110/english-rose-complete-wedding-stationery",
@@ -26,7 +27,8 @@ const WG_LAUNCH = Object.freeze({
     Conservatory: "https://www.etsy.com/nz/listing/4653047043/conservatory-complete-wedding-stationery",
     ArtDeco: "https://www.etsy.com/nz/listing/4653041620/art-deco-complete-wedding-stationery",
     Winter: "https://www.etsy.com/nz/listing/4653048803/winter-complete-wedding-stationery",
-    Woodlands: "https://www.etsy.com/nz/listing/4653043060/woodlands-complete-wedding-stationery"
+    Woodlands: "https://www.etsy.com/nz/listing/4653043060/woodlands-complete-wedding-stationery",
+    Classic: "https://www.etsy.com/nz/listing/4653627026/classic-complete-wedding-stationery"
   }),
   premiumReadyIds: Object.freeze(["EnglishRose","Kyoto","MidCentury","OliveGold","BlueWillow","Conservatory","ArtDeco","Winter","Woodlands"]),
   premiumSignsUrl: 'https://willowandgild.gumroad.com/l/tllttb',
@@ -44,8 +46,9 @@ const WG_LAUNCH = Object.freeze({
   })
 });
 const isLaunchCollection = id => WG_LAUNCH.launchOrder.includes(id);
+const completeReleaseOrder = [...WG_LAUNCH.launchOrder,...WG_LAUNCH.completeReadyIds.filter(id => !WG_LAUNCH.launchOrder.includes(id))];
 const foundingOrder = items => [...items].sort((a,b) => {
- const i=WG_LAUNCH.launchOrder.indexOf(a.id),j=WG_LAUNCH.launchOrder.indexOf(b.id);
+ const i=completeReleaseOrder.indexOf(a.id),j=completeReleaseOrder.indexOf(b.id);
  return (i<0?99:i)-(j<0?99:j);
 });
 const validOption = option => typeof option === 'string' && /^[A-Za-z0-9_-]+(?:%3D){0,2}$/.test(option);

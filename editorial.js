@@ -186,7 +186,7 @@ const WG_PREMIUM_ART = Object.freeze({
   },
   "Woodlands": {
     "welcome": "assets/WG_Woodlands_premium_welcome_5238d23306.webp",
-    "seating": "assets/WG_Woodlands_premium_seating_52b52fe1de.webp"
+    "seating": "assets/WG_Woodlands_premium_seating_770a8803f6.webp"
   }
 });
 
